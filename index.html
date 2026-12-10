@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/kr4-react-shop/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b0b0c" />
+    <meta
+      name="description"
+      content="Гараж-Маркет — маркетплейс автозапчастей: тормозные диски, фильтры, масла, электрика и подвеска с доставкой в пункты выдачи."
+    />
+    <title>Гараж-Маркет — маркетплейс автозапчастей</title>
+    <script>
+      (function () {
+        var search = window.location.search
+        if (search.indexOf('p=') === -1) return
+        var params = new URLSearchParams(search)
+        var path = params.get('p') || ''
+        var hash = window.location.hash || ''
+        history.replaceState(null, '', '/kr4-react-shop/' + path + hash)
+      })()
+    </script>
+    <script>
+      (function () {
+        try {
+          var saved = (localStorage.getItem('gm:theme') || '').replace(/"/g, '')
+          var theme = saved === 'light' || saved === 'dark' ? saved : 'dark'
+          document.documentElement.dataset.theme = theme
+        } catch (error) {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      })()
+    </script>
+    <script type="module" crossorigin src="/kr4-react-shop/assets/index-vg8lPnIW.js"></script>
+    <link rel="stylesheet" crossorigin href="/kr4-react-shop/assets/index-bAoiLqPI.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>Для работы Гараж-Маркета нужен JavaScript: включите его в настройках браузера.</noscript>
+  </body>
+</html>
+
