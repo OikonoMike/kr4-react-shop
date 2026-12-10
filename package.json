@@ -9,7 +9,7 @@
                     "preview":  "vite preview",
                     "lint":  "oxlint",
                     "predeploy":  "npm run build",
-                    "deploy":  "gh-pages -d dist --message \u0027deploy: garage-market\u0027"
+                    "deploy":  "gh-pages -d dist"
                 },
     "dependencies":  {
                          "react":  "^19.3.1",
