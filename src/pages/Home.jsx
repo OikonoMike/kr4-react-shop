@@ -1,0 +1,363 @@
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { BRAND, CATEGORIES, PICKUP_POINTS, PRODUCTS, REVIEWS } from '../data/catalog.js'
+import { useStore } from '../context/StoreContext.jsx'
+import ProductCard from '../components/ProductCard.jsx'
+import { CountUp, Reveal } from '../components/effects.jsx'
+import { Stars, artUrl } from '../components/ui.jsx'
+import { IconCheck, IconPin, IconSearch, IconShield, IconStar, IconTruck, IconWrench } from '../components/icons.jsx'
+import { formatPrice } from '../lib/format.js'
+
+const BASE = import.meta.env.BASE_URL
+
+const FEATURES = [
+  {
+    icon: IconShield,
+    title: 'Проверка по VIN',
+    text: 'Сверяем совместимость детали с вашим автомобилем до оплаты — ошибиться с артикулом сложно.',
+  },
+  {
+    icon: IconTruck,
+    title: 'Доставка от 1 дня',
+    text: 'Со склада в Москве в восемь пунктов выдачи. От 5 000 ₽ — бесплатно.',
+  },
+  {
+    icon: IconWrench,
+    title: 'Гарантия до 36 месяцев',
+    text: 'Официальная гарантия производителя и возврат в течение 14 дней без объяснения причин.',
+  },
+  {
+    icon: IconStar,
+    title: 'Рейтинг 4,8 из 5',
+    text: 'Оценки ставим только после получения заказа — поэтому им можно верить.',
+  },
+]
+
+const POPULAR = PRODUCTS.filter((product) => product.tag === 'Хит' || product.rating >= 4.8).slice(0, 4)
+
+export default function Home() {
+  const [query, setQuery] = useState('')
+  const navigate = useNavigate()
+  const { notify } = useStore()
+
+  const submit = (event) => {
+    event.preventDefault()
+    navigate(query.trim() ? `/catalog?q=${encodeURIComponent(query.trim())}` : '/catalog')
+  }
+
+  const copyPromo = async () => {
+    try {
+      await navigator.clipboard.writeText('GARAGE10')
+      notify('Промокод GARAGE10 скопирован')
+    } catch (error) {
+      notify('Промокод GARAGE10: скидка 10% на первый заказ', 'info')
+    }
+  }
+
+  return (
+    <>
+      <section className="hero">
+        <div className="hero__grid-bg" aria-hidden="true" />
+        <div className="shell hero__inner">
+          <div className="hero__content">
+            <p className="kicker">
+              <span className="kicker__dot" aria-hidden="true" /> Маркетплейс автозапчастей · {BRAND.city}
+            </p>
+            <h1 className="hero__title">
+              Запчасти, которые <span>держат дорогу</span>
+            </h1>
+            <p className="hero__lead">
+              Восемнадцать тысяч артикулов от проверенных брендов: тормоза, фильтры, масла, электрика и подвеска. Подбор
+              по VIN, доставка в пункт выдачи и гарантия до 36 месяцев.
+            </p>
+
+            <form className="hero__search" onSubmit={submit} role="search">
+              <label className="visually-hidden" htmlFor="hero-search">
+                Поиск по каталогу: название, бренд или артикул
+              </label>
+              <IconSearch width="20" height="20" />
+              <input
+                id="hero-search"
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder="Артикул, бренд или «колодки на Octavia»"
+              />
+              <button type="submit" className="btn btn--primary">
+                Найти
+              </button>
+            </form>
+
+            <div className="hero__chips">
+              {CATEGORIES.slice(0, 4).map((category) => (
+                <Link key={category.id} to={`/catalog?category=${category.id}`} className="chip chip--link">
+                  {category.name}
+                </Link>
+              ))}
+              <Link to="/catalog" className="chip chip--link chip--ghost">
+                Все категории
+              </Link>
+            </div>
+
+            <dl className="hero__stats">
+              <div>
+                <dt>Артикулов в каталоге</dt>
+                <dd>
+                  <CountUp value={18000} />+
+                </dd>
+              </div>
+              <div>
+                <dt>Пунктов выдачи</dt>
+                <dd>
+                  <CountUp value={8} />
+                </dd>
+              </div>
+              <div>
+                <dt>Средний рейтинг</dt>
+                <dd>
+                  4,8 <span>/ 5</span>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div className="hero__visual">
+            <picture>
+              <source media="(max-width: 640px)" srcSet={`${BASE}images/hero-van-480.png`} />
+              <source media="(max-width: 1100px)" srcSet={`${BASE}images/hero-van-960.png`} />
+              <img
+                src={`${BASE}images/hero-van-1440.png`}
+                alt="Фургон доставки Гараж-Маркета на фоне тёмной мастерской: силуэт машины с красной световой линией кузова, золотые контуры шестерён и гаечный ключ, рядом светящийся контейнер с автозапчастями"
+                width="1440"
+                height="1364"
+                fetchPriority="high"
+              />
+            </picture>
+            <div className="hero__badge hero__badge--one">
+              <span className="hero__badge-icon" aria-hidden="true">
+                <IconCheck width="18" height="18" />
+              </span>
+              <span>
+                <strong>+18 000</strong>
+                <small>артикулов в наличии</small>
+              </span>
+            </div>
+            <div className="hero__badge hero__badge--two">
+              <span className="hero__badge-icon hero__badge-icon--gold" aria-hidden="true">
+                <IconPin width="18" height="18" />
+              </span>
+              <span>
+                <strong>8 ПВЗ</strong>
+                <small>по Москве</small>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="categories-title">
+        <div className="shell">
+          <header className="section__head">
+            <div>
+              <p className="kicker">Каталог</p>
+              <h2 id="categories-title">Что ищем сегодня</h2>
+            </div>
+            <Link to="/catalog" className="link-arrow">
+              Все 18 000 артикулов
+            </Link>
+          </header>
+          <ul className="category-grid">
+            {CATEGORIES.map((category, index) => (
+              <li key={category.id}>
+                <Reveal delay={index * 60}>
+                  <Link to={`/catalog?category=${category.id}`} className="category-card">
+                    <img src={artUrl(category.art)} alt="" width="120" height="120" loading="lazy" />
+                    <span className="category-card__body">
+                      <strong>{category.name}</strong>
+                      <small>{category.short}</small>
+                    </span>
+                    <span className="category-card__arrow" aria-hidden="true">
+                      →
+                    </span>
+                  </Link>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section--tight" aria-labelledby="popular-title">
+        <div className="shell">
+          <header className="section__head">
+            <div>
+              <p className="kicker">Выбор покупателей</p>
+              <h2 id="popular-title">Хиты недели</h2>
+            </div>
+            <Link to="/catalog?sort=rating" className="link-arrow">
+              Смотреть всё
+            </Link>
+          </header>
+          <div className="product-grid">
+            {POPULAR.map((product) => (
+              <ProductCard key={product.id} product={product} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tight" aria-labelledby="promo-title">
+        <div className="shell">
+          <div className="promo">
+            <div className="promo__text">
+              <p className="kicker kicker--light">Первый заказ</p>
+              <h2 id="promo-title">
+                Скидка 10% на всё <span>по промокоду</span>
+              </h2>
+              <p>
+                Скопируйте код и введите его в корзине. Скидка действует на заказ от 3 000 ₽ и суммируется с акциями
+                категории.
+              </p>
+            </div>
+            <button type="button" className="promo__code" onClick={copyPromo}>
+              <span className="promo__code-name">GARAGE10</span>
+              <span className="promo__code-hint">нажмите, чтобы скопировать</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="features-title">
+        <div className="shell">
+          <header className="section__head">
+            <div>
+              <p className="kicker">Почему нас выбирают</p>
+              <h2 id="features-title">Четыре причины не искать дальше</h2>
+            </div>
+          </header>
+          <ul className="feature-grid">
+            {FEATURES.map((feature) => {
+              const Icon = feature.icon
+              return (
+                <li key={feature.title} className="feature">
+                  <span className="feature__icon" aria-hidden="true">
+                    <Icon width="24" height="24" />
+                  </span>
+                  <h3>{feature.title}</h3>
+                  <p>{feature.text}</p>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section--tight" aria-labelledby="pickup-title">
+        <div className="shell">
+          <div className="split">
+            <div className="split__text">
+              <p className="kicker">Выдача</p>
+              <h2 id="pickup-title">Заберите в пункте у дома</h2>
+              <p>
+                Восемь пунктов выдачи в Москве: примерка детали на месте, оплата картой, выдача 24/7 в четырёх точках.
+                Проверьте наличие свободных ячеек перед оформлением.
+              </p>
+              <ul className="check-list">
+                <li>
+                  <IconCheck width="18" height="18" /> Хранение заказа до 7 дней
+                </li>
+                <li>
+                  <IconCheck width="18" height="18" /> Проверка детали до оплаты
+                </li>
+                <li>
+                  <IconCheck width="18" height="18" /> Возврат прямо в пункте выдачи
+                </li>
+              </ul>
+              <Link to="/pickup" className="btn btn--gold">
+                Показать на карте
+              </Link>
+            </div>
+            <ul className="pickup-mini">
+              {PICKUP_POINTS.slice(0, 3).map((point) => (
+                <li key={point.id} className="pickup-mini__item">
+                  <div className="pickup-mini__head">
+                    <strong>{point.name}</strong>
+                    <span className="pickup-mini__rating">★ {point.rating}</span>
+                  </div>
+                  <p>{point.address}</p>
+                  <p className="pickup-mini__meta">
+                    м. {point.metro} · {point.hours} · {point.capacity}
+                  </p>
+                </li>
+              ))}
+              <li className="pickup-mini__more">
+                <Link className="link-arrow" to="/pickup">
+                  Ещё 5 пунктов
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="reviews-title">
+        <div className="shell">
+          <header className="section__head">
+            <div>
+              <p className="kicker">Отзывы</p>
+              <h2 id="reviews-title">Что пишут после установки</h2>
+            </div>
+          </header>
+          <ul className="review-grid">
+            {REVIEWS.slice(0, 3).map((review) => {
+              const product = PRODUCTS.find((item) => item.id === review.productId)
+              return (
+                <li key={review.id} className="review-card">
+                  <div className="review-card__head">
+                    <strong>{review.author}</strong>
+                    <Stars value={review.rating} label={`Оценка ${review.rating} из 5`} />
+                  </div>
+                  <p className="review-card__text">«{review.text}»</p>
+                  <p className="review-card__product">
+                    {product ? <Link to={`/product/${product.id}`}>{product.name}</Link> : null}
+                  </p>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section--tight">
+        <div className="shell">
+          <div className="cta">
+            <div>
+              <h2>Не нашли деталь по артикулу?</h2>
+              <p>
+                Напишите в чат — подберём аналог и проверим совместимость. Среднее время ответа — две минуты. Или
+                позвоните: {BRAND.phone}.
+              </p>
+            </div>
+            <div className="cta__actions">
+              <Link to="/catalog" className="btn btn--primary">
+                Открыть каталог
+              </Link>
+              <Link to="/pickup" className="btn btn--ghost">
+                Пункты выдачи
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--tight">
+        <div className="shell">
+          <p className="price-note">
+            Цены и наличие обновляются вручную в учебном проекте: {formatPrice(8490)} за тормозной диск Brembo указана на
+            11 декабря 2026 года. Доставка бесплатна от 5 000 ₽.
+          </p>
+        </div>
+      </section>
+    </>
+  )
+}
