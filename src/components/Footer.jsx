@@ -3,9 +3,9 @@ import { BRAND } from '../data/catalog.js'
 
 const BUYER_LINKS = [
   { to: '/catalog', label: 'Каталог' },
-  { to: '/about#delivery', label: 'Доставка и оплата' },
+  { to: '/delivery', label: 'Доставка и оплата' },
   { to: '/about', label: 'О нас' },
-  { to: '/about#contacts', label: 'Контакты' },
+  { to: '/contacts', label: 'Контакты' },
 ]
 
 export default function Footer() {

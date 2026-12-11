@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { PICKUP_POINTS } from '../data/catalog.js'
 import { Breadcrumbs } from '../components/ui.jsx'
-import { IconCheck, IconPin } from '../components/icons.jsx'
+import { IconPin } from '../components/icons.jsx'
 
 export default function Pickup() {
   const point = PICKUP_POINTS[0]
@@ -63,19 +63,11 @@ export default function Pickup() {
             <p className="pickup-card__meta">
               м. {point.metro} · {point.distance} · {point.hours}
             </p>
-            <div className="chip-row">
-              {point.features.map((feature) => (
-                <span key={feature} className="chip chip--static chip--sm">
-                  <IconCheck width="14" height="14" /> {feature}
-                </span>
-              ))}
-            </div>
             <p className="pickup-card__text">
-              Приём заказов из Москвы и регионов, примерочная зона, оплата картой и наличными. Возврат оформляется здесь
+              Приём заказов из Москвы и регионов, оплата картой и наличными. Возврат оформляется здесь
               же — деньги приходят на карту в течение трёх рабочих дней.
             </p>
             <div className="pickup-card__foot">
-              <span className="pickup-card__capacity">{point.capacity}</span>
               <Link to="/checkout" className="btn btn--gold">
                 Забрать здесь
               </Link>
@@ -91,7 +83,7 @@ export default function Pickup() {
           </details>
           <details>
             <summary>Можно ли проверить деталь до оплаты?</summary>
-            <p>Да. В пункте есть примерочная зона: можно вскрыть упаковку и сверить артикул с заказом.</p>
+            <p>Да. В пункте можно вскрыть упаковку и сверить артикул с заказом.</p>
           </details>
           <details>
             <summary>Что нужно взять с собой?</summary>

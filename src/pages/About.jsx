@@ -71,37 +71,6 @@ export default function About() {
           </section>
         </div>
 
-        <section className="section section--tight" id="delivery" aria-labelledby="delivery-title">
-          <header className="section__head">
-            <div>
-              <p className="kicker">Условия</p>
-              <h2 id="delivery-title">Доставка и оплата</h2>
-            </div>
-          </header>
-          <div className="info-grid">
-            <article className="info-card">
-              <IconTruck width="24" height="24" />
-              <h3>В пункт выдачи</h3>
-              <p>От одного дня, бесплатно при заказе от {formatPrice(5000)}. Хранение — семь дней.</p>
-            </article>
-            <article className="info-card">
-              <IconTruck width="24" height="24" />
-              <h3>Курьером по Москве</h3>
-              <p>На следующий день, 490 ₽. Курьер позвонит за час до приезда.</p>
-            </article>
-            <article className="info-card">
-              <IconShield width="24" height="24" />
-              <h3>Оплата</h3>
-              <p>Картой онлайн (имитация) или при получении. Чек приходит на почту.</p>
-            </article>
-            <article className="info-card">
-              <IconWrench width="24" height="24" />
-              <h3>Проверка детали</h3>
-              <p>Вскрыть упаковку и сверить артикул можно до оплаты в пункте выдачи.</p>
-            </article>
-          </div>
-        </section>
-
         <section className="section section--tight" id="guarantee" aria-labelledby="guarantee-title">
           <header className="section__head">
             <div>

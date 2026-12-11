@@ -5,6 +5,7 @@ import { useStore } from '../context/StoreContext.jsx'
 import { Breadcrumbs, Art } from '../components/ui.jsx'
 import { IconCart, IconClose } from '../components/icons.jsx'
 import { deliveryCost, formatPrice } from '../lib/format.js'
+import { api } from '../lib/api.js'
 
 export default function Cart() {
   const { cart, setQty, removeFromCart, clearCart } = useStore()
@@ -18,6 +19,7 @@ export default function Cart() {
   const [promoInput, setPromoInput] = useState(promo)
   const [promoError, setPromoError] = useState('')
   const [promoApplied, setPromoApplied] = useState(false)
+  const [serverTotals, setServerTotals] = useState(null)
 
   const lines = cart
     .map((line) => ({ ...line, product: PRODUCT_BY_ID[line.id] }))
@@ -36,6 +38,27 @@ export default function Cart() {
     const delivery = deliveryCost(base - promoDiscount)
     return { base, sale, promoDiscount, delivery, total: base - promoDiscount + delivery, promoOk }
   }, [lines, promo])
+
+  useEffect(() => {
+    if (lines.length === 0) {
+      setServerTotals(null)
+      return
+    }
+    const promoData = promo ? PROMO_CODES[promo] : null
+    api
+      .cartTotal({
+        items: lines.map((line) => ({ price: line.product.price, qty: line.qty })),
+        promoPercent: promoData ? promoData.percent : 0,
+        method: 'pickup',
+      })
+      .then(setServerTotals)
+      .catch(() => setServerTotals(null))
+  }, [lines, promo])
+
+  const subtotal = serverTotals ? serverTotals.subtotal : totals.base
+  const discount = serverTotals ? serverTotals.discount : totals.promoDiscount
+  const delivery = serverTotals ? serverTotals.delivery : totals.delivery
+  const total = serverTotals ? serverTotals.total : totals.total
 
   useEffect(() => {
     try {
@@ -169,15 +192,10 @@ export default function Cart() {
             <dl className="summary">
               <div>
                 <dt>Товары ({lines.reduce((sum, line) => sum + line.qty, 0)} шт.)</dt>
-                <dd>{formatPrice(totals.base)}</dd>
+                <dd>{formatPrice(subtotal)}</dd>
               </div>
-              {totals.sale > 0 ? (
-                <div className="summary__sale">
-                  <dt>Скидка по акциям</dt>
-                  <dd>−{formatPrice(totals.sale)}</dd>
-                </div>
-              ) : null}
-              {totals.promoDiscount > 0 ? (
+
+              {discount > 0 ? (
                 <div className="summary__sale">
                   <dt>
                     Промокод {promo}
@@ -185,16 +203,16 @@ export default function Cart() {
                       убрать
                     </button>
                   </dt>
-                  <dd>−{formatPrice(totals.promoDiscount)}</dd>
+                  <dd>−{formatPrice(discount)}</dd>
                 </div>
               ) : null}
               <div>
                 <dt>Доставка</dt>
-                <dd>{totals.delivery === 0 ? 'Бесплатно' : formatPrice(totals.delivery)}</dd>
+                <dd>{delivery === 0 ? 'Бесплатно' : formatPrice(delivery)}</dd>
               </div>
               <div className="summary__total">
                 <dt>К оплате</dt>
-                <dd>{formatPrice(totals.total)}</dd>
+                <dd>{formatPrice(total)}</dd>
               </div>
             </dl>
 

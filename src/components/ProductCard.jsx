@@ -1,11 +1,15 @@
 import { Link } from 'react-router-dom'
 import { useStore } from '../context/StoreContext.jsx'
+import { REVIEWS } from '../data/catalog.js'
 import { shortDescription, stockStatus } from '../lib/format.js'
 import { IconCart, IconCheck, IconCompare, IconHeart } from './icons.jsx'
 import { Art, Price, Stars, Tag } from './ui.jsx'
 
 export default function ProductCard({ product }) {
-  const { addToCart, cart, toggleFavorite, favorites, toggleCompare, compare } = useStore()
+  const { addToCart, cart, toggleFavorite, favorites, toggleCompare, compare, userReviews } = useStore()
+  const reviewCount =
+    REVIEWS.filter((review) => review.productId === product.id).length +
+    userReviews.filter((review) => review.productId === product.id).length
   const inCart = cart.find((line) => line.id === product.id)
   const isFavorite = favorites.includes(product.id)
   const isCompared = compare.includes(product.id)
@@ -38,7 +42,7 @@ export default function ProductCard({ product }) {
             {product.name}
           </Link>
         </h3>
-        <Stars value={product.rating} count={product.reviews} label={`Рейтинг ${product.name}: ${product.rating} из 5`} />
+        <Stars value={product.rating} count={reviewCount} label={`Рейтинг ${product.name}: ${product.rating} из 5`} />
         <p className="p-card__short">{shortDescription(product.short, 82)}</p>
         <p className={`p-card__stock p-card__stock--${status.key}`}>
           <span aria-hidden="true">●</span> {status.label}

@@ -15,6 +15,8 @@ import Pickup from './pages/Pickup.jsx'
 import Account from './pages/Account.jsx'
 import Compare from './pages/Compare.jsx'
 import About from './pages/About.jsx'
+import Delivery from './pages/Delivery.jsx'
+import Contacts from './pages/Contacts.jsx'
 import NotFound from './pages/NotFound.jsx'
 import { runConsoleDemo } from './lib/demo.js'
 
@@ -65,6 +67,8 @@ export default function App() {
             <Route path="/account" element={<Account />} />
             <Route path="/compare" element={<Compare />} />
             <Route path="/about" element={<About />} />
+            <Route path="/delivery" element={<Delivery />} />
+            <Route path="/contacts" element={<Contacts />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

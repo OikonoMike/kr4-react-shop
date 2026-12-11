@@ -55,7 +55,12 @@ export default function Checkout() {
   const totals = useMemo(() => {
     const promoData = promo ? PROMO_CODES[promo] : null
     const promoDiscount = promoData && cartTotal >= promoData.minTotal ? Math.round((cartTotal * promoData.percent) / 100) : 0
-    const delivery = form.method === 'pickup' ? deliveryCost(cartTotal - promoDiscount) : 490
+    const delivery =
+      form.method === 'pickup'
+        ? deliveryCost(cartTotal - promoDiscount)
+        : cartTotal - promoDiscount >= 8000
+          ? 0
+          : 490
     return { promoDiscount, delivery, total: cartTotal - promoDiscount + delivery }
   }, [cartTotal, form.method, promo])
 
@@ -174,8 +179,7 @@ export default function Checkout() {
             <p className="kicker">Шаг 2 из 2</p>
             <h1>Оформление заказа</h1>
             <p className="page__lead">
-              Проверьте контакты и выберите пункт выдачи. Данные сохраняются только в браузере — учебный проект без
-              сервера.
+              Проверьте контакты и выберите способ получения. Стоимость доставки пересчитывается автоматически.
             </p>
           </div>
         </header>
@@ -241,14 +245,18 @@ export default function Checkout() {
                     onChange={(event) => update('email', event.target.value)}
                     autoComplete="email"
                     aria-invalid={Boolean(errors.email)}
-                    aria-describedby={errors.email ? 'email-error' : undefined}
+                    aria-describedby={errors.email ? 'email-error' : 'email-hint'}
                     placeholder="ivan@mail.ru"
                   />
                   {errors.email ? (
                     <p className="form-error" id="email-error" role="alert">
                       {errors.email}
                     </p>
-                  ) : null}
+                  ) : (
+                    <p className="field__hint" id="email-hint">
+                      Формат: email@example.ru
+                    </p>
+                  )}
                 </div>
               </div>
             </fieldset>
@@ -276,7 +284,7 @@ export default function Checkout() {
                     onChange={() => update('method', 'courier')}
                   />
                   <strong>Курьером</strong>
-                  <small>490 ₽, по Москве на следующий день</small>
+                  <small>По Москве и МО, бесплатно от 8 000 ₽, иначе 490 ₽</small>
                 </label>
               </div>
 
@@ -302,12 +310,16 @@ export default function Checkout() {
                     </p>
                   ) : (
                     <p className="field__hint" id="pvz-hint">
-                      {point ? `${point.address} · свободно ${point.capacity.replace('Свободно ', '')}` : ''}
+                  {point ? point.address : ''}
                     </p>
                   )}
                 </div>
               ) : null}
             </fieldset>
+
+            <p className="checkout-note">
+              Бесплатная доставка по Москве и МО при заказе от 8 000 ₽. В пункт выдачи — от 5 000 ₽.
+            </p>
 
             <fieldset className="checkout-form__group">
               <legend>Оплата</legend>
@@ -320,7 +332,7 @@ export default function Checkout() {
                     checked={form.payment === 'card'}
                     onChange={() => update('payment', 'card')}
                   />
-                  <span>Картой онлайн (имитация)</span>
+                  <span>Картой онлайн</span>
                 </label>
                 <label className="radio">
                   <input

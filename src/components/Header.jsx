@@ -5,10 +5,10 @@ import { useStore } from '../context/StoreContext.jsx'
 import {
   IconCart,
   IconClose,
+  IconCompare,
   IconHeart,
   IconMenu,
   IconMoon,
-  IconPhone,
   IconSearch,
   IconSun,
   IconUser,
@@ -18,12 +18,12 @@ const MAIN_LINKS = [
   { to: '/', label: 'Главная', end: true },
   { to: '/catalog', label: 'Каталог' },
   { to: '/about', label: 'О нас' },
-  { to: '/about#delivery', label: 'Доставка и оплата' },
-  { to: '/about#contacts', label: 'Контакты' },
+  { to: '/delivery', label: 'Доставка и оплата' },
+  { to: '/contacts', label: 'Контакты' },
 ]
 
 export default function Header({ onSearchOpen }) {
-  const { cartCount, favorites, theme, toggleTheme } = useStore()
+  const { cartCount, favorites, compare, theme, toggleTheme } = useStore()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
@@ -70,8 +70,6 @@ export default function Header({ onSearchOpen }) {
 
         <button type="button" className="search-trigger" onClick={onSearchOpen} aria-label="Поиск по сайту">
           <IconSearch width="20" height="20" />
-          <span className="search-trigger__text">Поиск по каталогу</span>
-          <kbd aria-hidden="true">/</kbd>
         </button>
 
         <div className="header-actions">
@@ -83,6 +81,10 @@ export default function Header({ onSearchOpen }) {
           >
             {theme === 'dark' ? <IconSun /> : <IconMoon />}
           </button>
+          <Link className="icon-btn" to="/compare" aria-label={`Сравнение: ${compare.length}`}>
+            <IconCompare />
+            {compare.length > 0 ? <span className="icon-btn__badge">{compare.length}</span> : null}
+          </Link>
           <Link className="icon-btn" to="/account?tab=favorites" aria-label={`Избранное: ${favorites.length}`}>
             <IconHeart />
             {favorites.length > 0 ? <span className="icon-btn__badge">{favorites.length}</span> : null}

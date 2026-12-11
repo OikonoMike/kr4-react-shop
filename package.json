@@ -9,7 +9,8 @@
                     "preview":  "vite preview",
                     "lint":  "oxlint",
                     "predeploy":  "npm run build",
-                    "deploy":  "gh-pages -d dist"
+                    "deploy":  "gh-pages -d dist",
+                    "api":  "cd go \u0026\u0026 go run ."
                 },
     "dependencies":  {
                          "react":  "^19.3.1",

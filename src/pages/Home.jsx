@@ -1,6 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { BRAND, CATEGORIES, PICKUP_POINTS, PRODUCTS, REVIEWS } from '../data/catalog.js'
+import { api } from '../lib/api.js'
 import { useStore } from '../context/StoreContext.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import { CountUp, Reveal } from '../components/effects.jsx'
@@ -13,8 +14,8 @@ const BASE = import.meta.env.BASE_URL
 const FEATURES = [
   {
     icon: IconShield,
-    title: 'Проверка по VIN',
-    text: 'Сверяем совместимость детали с вашим автомобилем до оплаты — ошибиться с артикулом сложно.',
+    title: 'Проверка совместимости',
+    text: 'В карточке указаны модели и поколения: сверяйте артикул и год выпуска до оплаты.',
   },
   {
     icon: IconTruck,
@@ -37,8 +38,17 @@ const POPULAR = PRODUCTS.filter((product) => product.tag === 'Хит' || product
 
 export default function Home() {
   const [query, setQuery] = useState('')
+  const [average, setAverage] = useState(4.8)
   const navigate = useNavigate()
-  const { notify } = useStore()
+  const { userReviews } = useStore()
+
+  useEffect(() => {
+    const ratings = [...REVIEWS, ...userReviews].map((review) => review.rating)
+    api
+      .averageRating(ratings)
+      .then((data) => setAverage(Number(data.average.toFixed(1))))
+      .catch(() => {})
+  }, [userReviews])
 
   const submit = (event) => {
     event.preventDefault()
@@ -68,7 +78,7 @@ export default function Home() {
             </h1>
             <p className="hero__lead">
               Запчасти проверенных брендов: тормоза, фильтры, масла, электрика и подвеска. Подбор
-              по VIN, доставка в пункт выдачи и гарантия до 36 месяцев.
+              по артикулу, доставка в пункт выдачи и гарантия до 36 месяцев.
             </p>
 
             <form className="hero__search" onSubmit={submit} role="search">
@@ -81,7 +91,7 @@ export default function Home() {
                 type="search"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Артикул, бренд или «колодки на Octavia»"
+                placeholder="Введите артикул или название детали"
               />
               <button type="submit" className="btn btn--primary">
                 Найти
@@ -103,7 +113,7 @@ export default function Home() {
               <div>
                 <dt>Товаров в каталоге</dt>
                 <dd>
-                  <CountUp value={18} />
+                  <CountUp value={18} duration={2600} />
                 </dd>
               </div>
               <div>
@@ -115,7 +125,7 @@ export default function Home() {
               <div>
                 <dt>Средний рейтинг</dt>
                 <dd>
-                  4,8 <span>/ 5</span>
+                  <span aria-hidden="true">★</span> {average.toFixed(1).replace('.', ',')} <span>/ 5</span>
                 </dd>
               </div>
             </dl>
@@ -257,9 +267,9 @@ export default function Home() {
           <div className="split">
             <div className="split__text">
               <p className="kicker">Выдача</p>
-              <h2 id="pickup-title">Заберите в пункте у дома</h2>
+              <h2 id="pickup-title">Закажите и заберите самовывозом</h2>
               <p>
-                Пункт выдачи на проспекте Вернадского: примерка детали на месте, оплата картой, полка самовывоза.
+                Пункт выдачи на проспекте Вернадского, 78 — в пяти минутах от метро «Юго-Западная». Заказ хранится 7 дней, забрать можно с 09:00 до 22:00.
                 Проверьте наличие свободных ячеек перед оформлением.
               </p>
               <ul className="check-list">
@@ -286,7 +296,7 @@ export default function Home() {
                   </div>
                   <p>{point.address}</p>
                   <p className="pickup-mini__meta">
-                    м. {point.metro} · {point.hours} · {point.capacity}
+                    м. {point.metro} · {point.hours}
                   </p>
                 </li>
               ))}
@@ -325,6 +335,40 @@ export default function Home() {
               )
             })}
           </ul>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="faq-title">
+        <div className="shell">
+          <header className="section__head">
+            <div>
+              <p className="kicker">Вопросы</p>
+              <h2 id="faq-title">Частые вопросы</h2>
+            </div>
+          </header>
+          <div className="faq-list">
+            <details>
+              <summary>Как понять, что деталь подойдёт к моей машине?</summary>
+              <p>
+                В карточке товара есть блок «Совместимость» с моделями и поколениями. Если сомневаетесь — напишите в
+                чат: подскажем по артикулу и году выпуска.
+              </p>
+            </details>
+            <details>
+              <summary>Сколько идёт доставка в пункт выдачи?</summary>
+              <p>
+                От одного дня. Бесплатно при заказе от 5 000 ₽, курьером по Москве — 490 ₽. Заказ хранится в пункте
+                выдачи семь дней.
+              </p>
+            </details>
+            <details>
+              <summary>Можно осмотреть деталь до оплаты?</summary>
+              <p>
+                Да. В пункте выдачи можно вскрыть упаковку и сверить артикул с заказом. Если деталь не подошла —
+                оформите возврат на месте.
+              </p>
+            </details>
+          </div>
         </div>
       </section>
 

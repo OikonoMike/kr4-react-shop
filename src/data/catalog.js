@@ -582,8 +582,6 @@ export const PICKUP_POINTS = [
     hours: '09:00–22:00',
     rating: 4.8,
     reviews: 1240,
-    features: ['Примерка', 'Оплата картой', 'Парковка'],
-    capacity: 'Свободно 18 мест',
     district: 'ЗАО',
   },
 ]

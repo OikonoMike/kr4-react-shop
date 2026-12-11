@@ -100,7 +100,7 @@ export default function ProductPage() {
             </p>
             <h1 className="product__title">{product.name}</h1>
             <div className="product__meta">
-              <Stars value={product.rating} count={product.reviews} label={`Рейтинг товара ${product.rating} из 5`} />
+              <Stars value={product.rating} count={reviews.length} label={`Рейтинг товара ${product.rating} из 5`} />
               <span className="product__meta-sep" aria-hidden="true">
                 ·
               </span>
@@ -279,7 +279,7 @@ export default function ProductPage() {
                   <div>
                     <h2>Отзывы покупателей</h2>
                     <p className="muted">
-                      Средняя оценка {product.rating} из 5 · {product.reviews} отзывов · {reviews.length} в демо-выборке
+                      Средняя оценка {product.rating} из 5 · отзывов: {reviews.length}
                     </p>
                   </div>
                   <button type="button" className="btn btn--gold" onClick={() => setWizardOpen(true)}>

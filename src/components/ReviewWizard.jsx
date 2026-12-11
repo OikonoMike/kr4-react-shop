@@ -39,8 +39,8 @@ export default function ReviewWizard({ product, onClose }) {
       return
     }
     if (step === 3) {
-      if (text.trim().length < 20) {
-        setError('Расскажите подробнее: минимум 20 символов')
+      if (text.trim().length < 200) {
+        setError('Расскажите подробнее: минимум 200 символов')
         return
       }
       if (author.trim().length < 2) {
@@ -181,7 +181,7 @@ export default function ReviewWizard({ product, onClose }) {
                 aria-describedby="review-counter"
               />
               <p id="review-counter" className="field__hint">
-                {text.trim().length} / 20 символов минимум
+                {text.trim().length} / 200 символов минимум
               </p>
             </div>
           </div>
