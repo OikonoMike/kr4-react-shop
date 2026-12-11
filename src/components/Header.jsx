@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { BRAND } from '../data/catalog.js'
+import { BRAND, CATEGORIES, PRODUCTS } from '../data/catalog.js'
 import { useStore } from '../context/StoreContext.jsx'
 import {
   IconCart,
@@ -13,6 +13,17 @@ import {
   IconSun,
   IconUser,
 } from './icons.jsx'
+import { formatPrice } from '../lib/format.js'
+
+const SITE_PAGES = [
+  { label: 'Доставка и оплата', to: '/delivery', hint: 'сроки и стоимость' },
+  { label: 'Контакты', to: '/contacts', hint: 'телефон, почта, адрес' },
+  { label: 'О нас', to: '/about', hint: 'о магазине' },
+  { label: 'Пункт выдачи', to: '/pickup', hint: 'Вернадского, 78' },
+  { label: 'Сравнение', to: '/compare', hint: 'выбранные товары' },
+  { label: 'Корзина', to: '/cart', hint: 'оформление заказа' },
+  { label: 'Личный кабинет', to: '/account', hint: 'профиль и заказы' },
+]
 
 const MAIN_LINKS = [
   { to: '/', label: 'Главная', end: true },
@@ -27,12 +38,30 @@ export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [query, setQuery] = useState('')
+  const [suggestOpen, setSuggestOpen] = useState(false)
   const searchRef = useRef(null)
+  const wrapRef = useRef(null)
   const navigate = useNavigate()
   const location = useLocation()
 
+  const results = useMemo(() => {
+    const term = query.trim().toLowerCase()
+    if (term.length < 2) return null
+    const products = PRODUCTS.filter((product) => {
+      const category = CATEGORIES.find((item) => item.id === product.category)
+      return [product.name, product.brand, product.model, product.sku, category?.name]
+        .join(' ')
+        .toLowerCase()
+        .includes(term)
+    }).slice(0, 4)
+    const categories = CATEGORIES.filter((category) => category.name.toLowerCase().includes(term)).slice(0, 3)
+    const pages = SITE_PAGES.filter((page) => page.label.toLowerCase().includes(term)).slice(0, 3)
+    return { products, categories, pages, total: products.length + categories.length + pages.length }
+  }, [query])
+
   useEffect(() => {
     setMenuOpen(false)
+    setSuggestOpen(false)
   }, [location.pathname, location.search])
 
   useEffect(() => {
@@ -57,11 +86,21 @@ export default function Header() {
   }, [])
 
   useEffect(() => {
-    const onKey = (event) => {
-      if (event.key === 'Escape') setMenuOpen(false)
+    const onEscape = (event) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        setSuggestOpen(false)
+      }
     }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
+    const onDown = (event) => {
+      if (wrapRef.current && !wrapRef.current.contains(event.target)) setSuggestOpen(false)
+    }
+    window.addEventListener('keydown', onEscape)
+    document.addEventListener('pointerdown', onDown)
+    return () => {
+      window.removeEventListener('keydown', onEscape)
+      document.removeEventListener('pointerdown', onDown)
+    }
   }, [])
 
   useEffect(() => {
@@ -70,6 +109,81 @@ export default function Header() {
       document.body.style.overflow = ''
     }
   }, [menuOpen])
+
+  const submitSearch = (event) => {
+    event.preventDefault()
+    const value = query.trim()
+    setSuggestOpen(false)
+    navigate(value ? `/catalog?q=${encodeURIComponent(value)}` : '/catalog')
+    setQuery('')
+    setMenuOpen(false)
+  }
+
+  const go = (to) => {
+    setSuggestOpen(false)
+    setQuery('')
+    setMenuOpen(false)
+    navigate(to)
+  }
+
+  const searchResults = () => {
+    if (!suggestOpen || !results) return null
+    if (results.total === 0) {
+      return (
+        <div className="search-suggest">
+          <p className="search-suggest__empty">По запросу «{query}» ничего не нашлось</p>
+        </div>
+      )
+    }
+    return (
+      <div className="search-suggest" onMouseDown={(event) => event.preventDefault()}>
+        {results.products.length > 0 ? (
+          <div className="search-suggest__group">
+            <p>Товары</p>
+            {results.products.map((product) => (
+              <button key={product.id} type="button" className="search-suggest__item" onClick={() => go(`/product/${product.id}`)}>
+                <span>
+                  <strong>{product.name}</strong>
+                  <small>{product.brand} · {formatPrice(product.price)}</small>
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : null}
+        {results.categories.length > 0 ? (
+          <div className="search-suggest__group">
+            <p>Категории</p>
+            {results.categories.map((category) => (
+              <button
+                key={category.id}
+                type="button"
+                className="search-suggest__item"
+                onClick={() => go(`/catalog?category=${category.id}`)}
+              >
+                <span>
+                  <strong>{category.name}</strong>
+                  <small>{category.short}</small>
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : null}
+        {results.pages.length > 0 ? (
+          <div className="search-suggest__group">
+            <p>Страницы</p>
+            {results.pages.map((page) => (
+              <button key={page.to} type="button" className="search-suggest__item" onClick={() => go(page.to)}>
+                <span>
+                  <strong>{page.label}</strong>
+                  <small>{page.hint}</small>
+                </span>
+              </button>
+            ))}
+          </div>
+        ) : null}
+      </div>
+    )
+  }
 
   return (
     <header className={`site-header${scrolled ? ' site-header--scrolled' : ''}`}>
@@ -85,33 +199,33 @@ export default function Header() {
           <span className="visually-hidden">— на главную</span>
         </Link>
 
-        <form
-          className="header-search"
-          role="search"
-          onSubmit={(event) => {
-            event.preventDefault()
-            const value = query.trim()
-            navigate(value ? `/catalog?q=${encodeURIComponent(value)}` : '/catalog')
-            setQuery('')
-          }}
-        >
-          <IconSearch width="20" height="20" />
-          <label className="visually-hidden" htmlFor="header-search-input">
-            Поиск по каталогу
-          </label>
-          <input
-            id="header-search-input"
-            ref={searchRef}
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Поиск по каталогу"
-            autoComplete="off"
-          />
-          <button type="submit" className="btn btn--primary btn--sm">
-            Найти
-          </button>
-        </form>
+        <div className="header-search-wrap" ref={wrapRef}>
+          <form className="header-search" role="search" onSubmit={submitSearch}>
+            <IconSearch width="20" height="20" />
+            <label className="visually-hidden" htmlFor="header-search-input">
+              Поиск по сайту
+            </label>
+            <input
+              id="header-search-input"
+              ref={searchRef}
+              type="search"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value)
+                setSuggestOpen(true)
+              }}
+              onFocus={() => setSuggestOpen(true)}
+              placeholder="Поиск по сайту"
+              autoComplete="off"
+              aria-controls="header-search-results"
+              aria-expanded={suggestOpen && Boolean(results)}
+            />
+            <button type="submit" className="btn btn--primary btn--sm">
+              Найти
+            </button>
+          </form>
+          <div id="header-search-results">{searchResults()}</div>
+        </div>
 
         <div className="header-actions">
           <button
@@ -130,7 +244,7 @@ export default function Header() {
             <IconHeart />
             {favorites.length > 0 ? <span className="icon-btn__badge">{favorites.length}</span> : null}
           </Link>
-          <Link className="icon-btn" to="/cart" aria-label={`Корзина: ${cartCount} товаров`}>
+          <Link className="icon-btn icon-btn--cart" to="/cart" aria-label={`Корзина: ${cartCount} товаров`}>
             <IconCart />
             {cartCount > 0 ? <span className="icon-btn__badge">{cartCount}</span> : null}
           </Link>
@@ -157,7 +271,7 @@ export default function Header() {
                 <NavLink
                   to={link.to}
                   end={link.end}
-                  className={({ isActive }) => `main-nav__link${isActive && !link.to.includes('#') ? ' is-active' : ''}`}
+                  className={({ isActive }) => `main-nav__link${isActive ? ' is-active' : ''}`}
                 >
                   {link.label}
                 </NavLink>
@@ -177,27 +291,20 @@ export default function Header() {
             <IconClose />
           </button>
         </div>
-        <form
-          className="header-search header-search--mobile"
-          role="search"
-          onSubmit={(event) => {
-            event.preventDefault()
-            const value = query.trim()
-            navigate(value ? `/catalog?q=${encodeURIComponent(value)}` : '/catalog')
-            setQuery('')
-            setMenuOpen(false)
-          }}
-        >
+        <form className="header-search header-search--mobile" role="search" onSubmit={submitSearch}>
           <IconSearch width="18" height="18" />
           <label className="visually-hidden" htmlFor="mobile-search-input">
-            Поиск по каталогу
+            Поиск по сайту
           </label>
           <input
             id="mobile-search-input"
             type="search"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Поиск по каталогу"
+            onChange={(event) => {
+              setQuery(event.target.value)
+              setSuggestOpen(true)
+            }}
+            placeholder="Поиск по сайту"
             autoComplete="off"
           />
           <button type="submit" className="btn btn--primary btn--sm">
