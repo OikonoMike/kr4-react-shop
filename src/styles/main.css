@@ -5324,3 +5324,13 @@ input[type='search']::-webkit-search-cancel-button {
     background: var(--bg);
   }
 }
+
+@media (max-width: 900px) {
+  .header-actions .icon-btn--compare {
+    display: inline-flex !important;
+  }
+
+  .mobile-menu__foot {
+    display: none;
+  }
+}

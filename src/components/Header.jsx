@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
-import { BRAND, CATEGORIES, PRODUCTS } from '../data/catalog.js'
+import { CATEGORIES, PRODUCTS } from '../data/catalog.js'
 import { useStore } from '../context/StoreContext.jsx'
 import {
   IconCart,
@@ -394,23 +394,7 @@ export default function Header() {
             ))}
           </ul>
         </nav>
-        <div className="mobile-menu__foot">
-          <Link className="btn btn--ghost btn--block" to="/account">
-            Личный кабинет{favorites.length > 0 ? ' · ' + favorites.length : ''}
-          </Link>
-          <Link className="btn btn--ghost btn--block" to="/compare">
-            Сравнение
-          </Link>
-          <Link className="btn btn--primary btn--block" to="/cart">
-            Корзина{cartCount > 0 ? ' · ' + cartCount : ''}
-          </Link>
-          <a className="btn btn--ghost btn--block" href={BRAND.phoneHref}>
-            {BRAND.phone}
-          </a>
-          <button type="button" className="btn btn--ghost btn--block" onClick={toggleTheme}>
-            {theme === 'dark' ? 'Светлая тема' : 'Тёмная тема'}
-          </button>
-        </div>
+
       </div>
       {menuOpen ? <button type="button" className="scrim" aria-label="Закрыть меню" onClick={() => setMenuOpen(false)} /> : null}
     </header>
