@@ -1,74 +1,63 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 720" width="760" height="720" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 720" width="1000" height="720">
   <defs>
     <radialGradient id="glow" cx="0.5" cy="0.55" r="0.55">
       <stop offset="0" stop-color="#7d1512" stop-opacity="0.85"/>
-      <stop offset="0.55" stop-color="#3a0b0a" stop-opacity="0.45"/>
+      <stop offset="0.6" stop-color="#3a0b0a" stop-opacity="0.4"/>
       <stop offset="1" stop-color="#0b0b0d" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#25262c"/>
+      <stop offset="0" stop-color="#2a2c33"/>
       <stop offset="0.55" stop-color="#15161a"/>
-      <stop offset="1" stop-color="#0c0d10"/>
+      <stop offset="1" stop-color="#0b0c0f"/>
     </linearGradient>
     <linearGradient id="glass" x1="0" y1="0" x2="0.4" y2="1">
-      <stop offset="0" stop-color="#3a4048"/>
-      <stop offset="1" stop-color="#191c21"/>
+      <stop offset="0" stop-color="#3d434b"/>
+      <stop offset="1" stop-color="#16191e"/>
     </linearGradient>
-    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f1f4f8"/>
-      <stop offset="0.5" stop-color="#a9b2bd"/>
-      <stop offset="1" stop-color="#5c646e"/>
-    </linearGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#f9e7b0"/>
       <stop offset="0.5" stop-color="#e3b354"/>
       <stop offset="1" stop-color="#a97a22"/>
     </linearGradient>
-    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ff5a4a"/>
-      <stop offset="1" stop-color="#9d140d"/>
-    </linearGradient>
-    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="20" stdDeviation="22" flood-color="#000" flood-opacity="0.55"/>
-    </filter>
   </defs>
 
-  <rect width="760" height="720" fill="#0b0b0d"/>
-  <circle cx="380" cy="380" r="330" fill="url(#glow)"/>
-
-  <g fill="none" stroke="#e3b354" stroke-opacity="0.35">
-    <circle cx="380" cy="380" r="300" stroke-width="2" stroke-dasharray="2 10"/>
-    <circle cx="380" cy="380" r="248" stroke-width="1.5"/>
+  <rect width="1000" height="720" fill="#0b0b0d"/>
+  <circle cx="486" cy="440" r="330" fill="url(#glow)"/>
+  <g fill="none" stroke="#e3b354" stroke-opacity="0.3">
+    <circle cx="486" cy="440" r="340" stroke-width="2" stroke-dasharray="2 10"/>
+    <circle cx="486" cy="440" r="285" stroke-width="1.5"/>
   </g>
 
-  <g filter="url(#soft)">
-    <path d="M96 516 L692 516 C702 516 706 510 706 500 L706 478 C706 452 690 436 662 430 L612 414 C592 374 552 350 504 348 L400 352 C336 358 286 390 254 436 L144 460 C110 468 94 486 94 508 Z" fill="url(#body)" stroke="url(#steel)" stroke-width="3"/>
-    <path d="M300 352 L516 346 C560 344 592 366 610 404 L282 412 C292 384 296 366 300 352 Z" fill="#101216" opacity="0.6"/>
-    <path d="M296 366 L338 364 L306 410 L276 410 Z" fill="url(#glass)" stroke="#7c8590" stroke-width="2"/>
-    <path d="M420 358 L508 354 L552 392 L438 402 Z" fill="url(#glass)" stroke="#7c8590" stroke-width="2"/>
-    <path d="M116 470 C176 458 236 448 300 440" stroke="url(#red)" stroke-width="7" fill="none" stroke-linecap="round"/>
-    <rect x="678" y="446" width="26" height="14" rx="7" fill="#ffe9c4"/>
-    <path d="M150 500 H660" stroke="#07080a" stroke-width="10" opacity="0.7"/>
+  <ellipse cx="486" cy="648" rx="330" ry="20" fill="#000" opacity="0.45"/>
+
+  <path d="M120 520 C120 494 136 476 166 468 L268 444 C318 384 392 350 470 344 L590 340 C652 342 700 366 730 410 L806 428 C836 434 852 454 852 482 L852 512 C852 528 842 536 826 536 L120 536 Z"
+        fill="url(#body)" stroke="#c9d1db" stroke-width="4"/>
+
+  <path d="M330 444 L420 372 L470 366 L470 444 Z" fill="url(#glass)" stroke="#8f99a4" stroke-width="3"/>
+  <path d="M520 360 L610 362 L672 414 L560 432 Z" fill="url(#glass)" stroke="#8f99a4" stroke-width="3"/>
+
+  <!-- линии дверей -->
+  <g fill="none" stroke="#8b95a1" stroke-width="2.5" stroke-linecap="round" opacity="0.9">
+    <path d="M356 448 C352 476 352 504 356 532"/>
+    <path d="M520 436 L520 532"/>
+    <path d="M660 428 C666 460 666 500 660 532"/>
+    <path d="M700 470 C712 470 722 470 734 470" opacity="0.55"/>
   </g>
 
-  <g filter="url(#soft)">
-    <circle cx="222" cy="522" r="70" fill="#07080a" stroke="url(#steel)" stroke-width="4"/>
-    <circle cx="222" cy="522" r="40" fill="url(#steel)"/>
-    <circle cx="222" cy="522" r="16" fill="#111318"/>
-    <circle cx="586" cy="522" r="70" fill="#07080a" stroke="url(#steel)" stroke-width="4"/>
-    <circle cx="586" cy="522" r="40" fill="url(#steel)"/>
-    <circle cx="586" cy="522" r="16" fill="#111318"/>
+  <!-- ручки дверей -->
+  <g fill="#d7dee6" stroke="#7b8591" stroke-width="1.5">
+    <rect x="466" y="468" width="36" height="9" rx="4.5"/>
+    <rect x="590" y="466" width="36" height="9" rx="4.5"/>
   </g>
 
-  <g filter="url(#soft)" transform="translate(474 232) rotate(16)">
-    <rect width="132" height="196" rx="18" fill="url(#gold)"/>
-    <rect x="22" y="70" width="88" height="52" rx="12" fill="#17130b" opacity="0.85"/>
-    <rect x="22" y="140" width="88" height="10" rx="5" fill="#17130b" opacity="0.4"/>
-  </g>
+  <!-- фара справа -->
+  <rect x="812" y="468" width="34" height="16" rx="8" fill="#ffe9c4"/>
 
-  <g fill="#f7e2a6" opacity="0.6">
-    <circle cx="646" cy="302" r="6"/>
-    <circle cx="128" cy="400" r="4"/>
-    <circle cx="668" cy="556" r="3"/>
-  </g>
+  <!-- колёса -->
+  <circle cx="280" cy="560" r="78" fill="#08090b" stroke="#c9d1db" stroke-width="5"/>
+  <circle cx="280" cy="560" r="46" fill="url(#rim)"/>
+  <circle cx="280" cy="560" r="16" fill="#0d0f13"/>
+  <circle cx="700" cy="560" r="78" fill="#08090b" stroke="#c9d1db" stroke-width="5"/>
+  <circle cx="700" cy="560" r="46" fill="url(#rim)"/>
+  <circle cx="700" cy="560" r="16" fill="#0d0f13"/>
 </svg>
