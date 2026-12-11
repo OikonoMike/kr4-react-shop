@@ -137,11 +137,11 @@ export default function Home() {
 
           <div className="hero__visual">
             <picture>
-              <source media="(max-width: 640px)" srcSet={`${BASE}images/hero-van-480.png`} />
-              <source media="(max-width: 1100px)" srcSet={`${BASE}images/hero-van-960.png`} />
+              <source media="(max-width: 640px)" srcSet={`${BASE}images/hero-car-480.png`} />
+              <source media="(max-width: 1100px)" srcSet={`${BASE}images/hero-car-960.png`} />
               <img
-                src={`${BASE}images/hero-van-1440.png`}
-                alt="Фургон доставки Гараж-Маркета на фоне тёмной мастерской: силуэт машины с красной световой линией кузова, золотые контуры шестерён и гаечный ключ, рядом светящийся контейнер с автозапчастями"
+                src={`${BASE}images/hero-car-1440.png`}
+                alt="Автомобиль доставки Гараж-Маркета в профиль: тёмный купе-силуэт с золотыми колёсными дисками, красной световой линией по кузову и золотым контейнером с автозапчастями над крышей, на фоне кругов и красного свечения"
                 width="1440"
                 height="1364"
                 fetchPriority="high"
