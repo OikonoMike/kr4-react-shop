@@ -16,13 +16,48 @@ import {
 import { formatPrice } from '../lib/format.js'
 
 const SITE_PAGES = [
-  { label: 'Доставка и оплата', to: '/delivery', hint: 'сроки и стоимость' },
-  { label: 'Контакты', to: '/contacts', hint: 'телефон, почта, адрес' },
-  { label: 'О нас', to: '/about', hint: 'о магазине' },
-  { label: 'Пункт выдачи', to: '/pickup', hint: 'Вернадского, 78' },
-  { label: 'Сравнение', to: '/compare', hint: 'выбранные товары' },
-  { label: 'Корзина', to: '/cart', hint: 'оформление заказа' },
-  { label: 'Личный кабинет', to: '/account', hint: 'профиль и заказы' },
+  {
+    label: 'Доставка и оплата',
+    to: '/delivery',
+    hint: 'сроки и стоимость',
+    keywords: ['доставка', 'оплата', 'самовывоз', 'курьер', 'сроки', 'бесплатно', 'цена'],
+  },
+  {
+    label: 'Контакты',
+    to: '/contacts',
+    hint: 'телефон, почта, адрес',
+    keywords: ['контакты', 'телефон', 'почта', 'email', 'адрес', 'вернадского', 'связаться', 'режим работы'],
+  },
+  {
+    label: 'О нас',
+    to: '/about',
+    hint: 'о магазине',
+    keywords: ['о нас', 'магазин', 'гарантия', 'возврат', 'реквизиты', 'почта', 'телефон', 'адрес', 'контакты'],
+  },
+  {
+    label: 'Пункт выдачи',
+    to: '/pickup',
+    hint: 'Вернадского, 78',
+    keywords: ['пункт выдачи', 'пвз', 'самовывоз', 'адрес', 'телефон', 'часы', 'вернадского', 'метро'],
+  },
+  {
+    label: 'Сравнение',
+    to: '/compare',
+    hint: 'выбранные товары',
+    keywords: ['сравнение', 'характеристики', 'товары'],
+  },
+  {
+    label: 'Корзина',
+    to: '/cart',
+    hint: 'оформление заказа',
+    keywords: ['корзина', 'заказ', 'промокод', 'оплата', 'доставка'],
+  },
+  {
+    label: 'Личный кабинет',
+    to: '/account',
+    hint: 'профиль и заказы',
+    keywords: ['личный кабинет', 'профиль', 'заказы', 'избранное', 'почта', 'телефон', 'пароль', 'вход', 'регистрация'],
+  },
 ]
 
 const MAIN_LINKS = [
@@ -39,6 +74,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [query, setQuery] = useState('')
   const [suggestOpen, setSuggestOpen] = useState(false)
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false)
   const searchRef = useRef(null)
   const wrapRef = useRef(null)
   const navigate = useNavigate()
@@ -55,7 +91,9 @@ export default function Header() {
         .includes(term)
     }).slice(0, 4)
     const categories = CATEGORIES.filter((category) => category.name.toLowerCase().includes(term)).slice(0, 3)
-    const pages = SITE_PAGES.filter((page) => page.label.toLowerCase().includes(term)).slice(0, 3)
+    const pages = SITE_PAGES.filter((page) =>
+      [page.label, page.hint, ...(page.keywords || [])].join(' ').toLowerCase().includes(term),
+    ).slice(0, 4)
     return { products, categories, pages, total: products.length + categories.length + pages.length }
   }, [query])
 
@@ -236,7 +274,7 @@ export default function Header() {
           >
             {theme === 'dark' ? <IconSun /> : <IconMoon />}
           </button>
-          <Link className="icon-btn" to="/compare" aria-label={`Сравнение: ${compare.length}`}>
+          <Link className="icon-btn icon-btn--compare" to="/compare" aria-label={`Сравнение: ${compare.length}`}>
             <IconCompare />
             {compare.length > 0 ? <span className="icon-btn__badge">{compare.length}</span> : null}
           </Link>
@@ -277,9 +315,44 @@ export default function Header() {
                 </NavLink>
               </li>
             ))}
+            <li className="bar-search">
+              <button
+                type="button"
+                className="bar-nav__link bar-search__button"
+                onClick={() => setMobileSearchOpen((value) => !value)}
+                aria-expanded={mobileSearchOpen}
+              >
+                Поиск
+              </button>
+            </li>
           </ul>
         </div>
       </nav>
+
+      {mobileSearchOpen ? (
+        <div className="mobile-search-row">
+          <form className="shell header-search header-search--bar" role="search" onSubmit={submitSearch}>
+            <IconSearch width="18" height="18" />
+            <label className="visually-hidden" htmlFor="bar-search-input">
+              Поиск по сайту
+            </label>
+            <input
+              id="bar-search-input"
+              type="search"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value)
+                setSuggestOpen(true)
+              }}
+              placeholder="Поиск по сайту"
+              autoComplete="off"
+            />
+            <button type="submit" className="btn btn--primary btn--sm">
+              Найти
+            </button>
+          </form>
+        </div>
+      ) : null}
 
       <div className={`mobile-menu${menuOpen ? ' is-open' : ''}`} hidden={!menuOpen}>
         <div className="mobile-menu__head">
