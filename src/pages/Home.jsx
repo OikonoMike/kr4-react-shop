@@ -29,7 +29,8 @@ const FEATURES = [
   },
   {
     icon: IconStar,
-    title: 'Рейтинг 4,8 из 5',
+    title: 'Рейтинг',
+    dynamic: true,
     text: 'Оценки ставим только после получения заказа — поэтому им можно верить.',
   },
 ]
@@ -38,7 +39,10 @@ const POPULAR = PRODUCTS.filter((product) => product.tag === 'Хит' || product
 
 export default function Home() {
   const [query, setQuery] = useState('')
-  const [average, setAverage] = useState(4.8)
+  const [average, setAverage] = useState(() => {
+    const ratings = REVIEWS.map((review) => review.rating)
+    return ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length
+  })
   const navigate = useNavigate()
   const { userReviews } = useStore()
 
@@ -253,7 +257,7 @@ export default function Home() {
                   <span className="feature__icon" aria-hidden="true">
                     <Icon width="24" height="24" />
                   </span>
-                  <h3>{feature.title}</h3>
+                  <h3>{feature.dynamic ? `Рейтинг ${average.toFixed(1).replace('.', ',')} из 5` : feature.title}</h3>
                   <p>{feature.text}</p>
                 </li>
               )

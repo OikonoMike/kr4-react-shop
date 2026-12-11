@@ -37,6 +37,7 @@ export default function Checkout() {
     method: 'pickup',
     pvz: PICKUP_POINTS[0].id,
     payment: 'card',
+    address: '',
     comment: '',
     consent: false,
   })
@@ -78,6 +79,7 @@ export default function Checkout() {
     if (digits.length !== 11) next.phone = 'Телефон в формате +7 (999) 123-45-67'
     if (!/^[^\s@]+@[^\s@]+\.[a-zA-Zа-яА-Я]{2,}$/.test(form.email.trim())) next.email = 'Проверьте адрес почты: нужен вид name@mail.ru'
     if (form.method === 'pickup' && !form.pvz) next.pvz = 'Выберите пункт выдачи'
+    if (form.method === 'courier' && form.address.trim().length < 10) next.address = 'Укажите улицу, дом и квартиру'
     if (!form.consent) next.consent = 'Без согласия на обработку данных заказ не оформить'
     return next
   }
@@ -102,6 +104,7 @@ export default function Checkout() {
       method: form.method,
       pvz: form.method === 'pickup' ? form.pvz : null,
       payment: form.payment,
+      address: form.method === 'courier' ? form.address.trim() : null,
       customer: { name: form.name.trim(), phone: form.phone, email: form.email.trim() },
       comment: form.comment.trim(),
     })
@@ -122,7 +125,7 @@ export default function Checkout() {
             <p className="success__lead">
               {order.method === 'pickup'
                 ? `Заберите заказ: ${pointInfo?.name}, ${pointInfo?.address}.`
-                : 'Курьер привезёт заказ по адресу из заявки: менеджер позвонит для уточнения.'}
+                : `Курьер привезёт заказ по адресу: ${order.address}. Менеджер позвонит для уточнения.`}
             </p>
             <dl className="success__list">
               <div>
@@ -311,6 +314,30 @@ export default function Checkout() {
                   ) : (
                     <p className="field__hint" id="pvz-hint">
                   {point ? point.address : ''}
+                    </p>
+                  )}
+                </div>
+              ) : null}
+
+              {form.method === 'courier' ? (
+                <div className="field">
+                  <label htmlFor="address">Адрес доставки *</label>
+                  <input
+                    id="address"
+                    value={form.address}
+                    onChange={(event) => update('address', event.target.value)}
+                    autoComplete="street-address"
+                    aria-invalid={Boolean(errors.address)}
+                    aria-describedby={errors.address ? 'address-error' : 'address-hint'}
+                    placeholder="Москва, улица Ленина, дом 1, квартира 10"
+                  />
+                  {errors.address ? (
+                    <p className="form-error" id="address-error" role="alert">
+                      {errors.address}
+                    </p>
+                  ) : (
+                    <p className="field__hint" id="address-hint">
+                      Курьер привезёт заказ по этому адресу
                     </p>
                   )}
                 </div>

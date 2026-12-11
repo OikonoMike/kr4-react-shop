@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BRAND } from '../data/catalog.js'
 
@@ -9,6 +10,17 @@ const BUYER_LINKS = [
 ]
 
 export default function Footer() {
+  const [copied, setCopied] = useState('')
+
+  const copy = async (value, key) => {
+    try {
+      await navigator.clipboard.writeText(value)
+    } catch (error) {
+      /* буфер может быть недоступен */
+    }
+    setCopied(key)
+    window.setTimeout(() => setCopied(''), 1600)
+  }
   return (
     <footer className="site-footer">
       <div className="shell">
@@ -50,9 +62,10 @@ export default function Footer() {
               </p>
               <p className="footer-contact">
                 <span className="footer-contact__label">Телефон</span>
-                <a className="footer-contact__link" href={BRAND.phoneHref}>
+                <button type="button" className="footer-contact__link" onClick={() => copy(BRAND.phone, 'phone')}>
                   {BRAND.phone}
-                </a>
+                </button>
+                {copied === 'phone' ? <span className="copy-hint">Скопировано</span> : null}
               </p>
               <p className="footer-contact">
                 <span className="footer-contact__label">Время работы</span>
@@ -60,9 +73,10 @@ export default function Footer() {
               </p>
               <p className="footer-contact">
                 <span className="footer-contact__label">Почта</span>
-                <a className="footer-contact__link" href={`mailto:${BRAND.email}`}>
+                <button type="button" className="footer-contact__link" onClick={() => copy(BRAND.email, 'email')}>
                   {BRAND.email}
-                </a>
+                </button>
+                {copied === 'email' ? <span className="copy-hint">Скопировано</span> : null}
               </p>
             </address>
             <div className="footer-socials">

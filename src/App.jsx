@@ -1,9 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { StoreProvider } from './context/StoreContext.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
-import SearchOverlay from './components/SearchOverlay.jsx'
 import ChatWidget from './components/ChatWidget.jsx'
 import { ToTop } from './components/effects.jsx'
 import Home from './pages/Home.jsx'
@@ -29,23 +28,9 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  const [searchOpen, setSearchOpen] = useState(false)
 
   useEffect(() => {
     runConsoleDemo()
-  }, [])
-
-  useEffect(() => {
-    const onKey = (event) => {
-      const tag = document.activeElement?.tagName
-      const typing = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || document.activeElement?.isContentEditable
-      if (event.key === '/' && !typing) {
-        event.preventDefault()
-        setSearchOpen(true)
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
   }, [])
 
   return (
@@ -55,7 +40,7 @@ export default function App() {
         <a className="skip-link" href="#content">
           Перейти к содержимому
         </a>
-        <Header onSearchOpen={() => setSearchOpen(true)} />
+        <Header />
         <main id="content" className="site-main">
           <Routes>
             <Route path="/" element={<Home />} />
@@ -73,7 +58,6 @@ export default function App() {
           </Routes>
         </main>
         <Footer />
-        <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
         <ChatWidget />
         <ToTop />
       </BrowserRouter>

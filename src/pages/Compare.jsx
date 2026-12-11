@@ -15,9 +15,10 @@ const BASE_ROWS = [
 ]
 
 export default function Compare() {
-  const { compare, toggleCompare, maxCompare, addToCart } = useStore()
+  const { compare, toggleCompare, maxCompare, addToCart, cart } = useStore()
   const products = compare.map((id) => PRODUCT_BY_ID[id]).filter(Boolean)
 
+  const inCart = (id) => cart.some((line) => line.id === id)
   const specLabels = [...new Set(products.flatMap((product) => product.specs.map((spec) => spec.label)))]
 
   if (products.length === 0) {
@@ -83,8 +84,14 @@ export default function Compare() {
                       </Link>
                       <Price price={product.price} oldPrice={product.oldPrice} />
                       <Stars value={product.rating} label={`Рейтинг ${product.rating} из 5`} />
-                      <button type="button" className="btn btn--primary btn--sm btn--block" onClick={() => addToCart(product.id)}>
-                        В корзину
+                      <button
+                        type="button"
+                        className={
+                          'btn btn--primary btn--sm btn--block' + (inCart(product.id) ? ' is-added' : '')
+                        }
+                        onClick={() => addToCart(product.id)}
+                      >
+                        {inCart(product.id) ? 'В корзине' : 'В корзину'}
                       </button>
                     </div>
                   </th>

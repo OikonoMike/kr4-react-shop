@@ -18,7 +18,7 @@ const BRANDS = [...new Set(PRODUCTS.map((product) => product.brand))].sort()
 export default function Catalog() {
   const [params, setParams] = useSearchParams()
   const initialCategory = params.get('category') || 'all'
-  const promoOnly = params.get('promo') === '1'
+  const [promoOnly, setPromoOnly] = useState(params.get('promo') === '1')
   const queryParam = params.get('q') || ''
 
   const [category, setCategory] = useState(initialCategory)
@@ -32,6 +32,7 @@ export default function Catalog() {
 
   useEffect(() => {
     setCategory(params.get('category') || 'all')
+    setPromoOnly(params.get('promo') === '1')
     setQuery(params.get('q') || '')
     setPage(1)
   }, [params])
@@ -96,6 +97,7 @@ export default function Catalog() {
     setPriceMin('')
     setPriceMax('')
     setInStock(false)
+    setPromoOnly(false)
     setSort('popular')
     setQuery('')
     setParams({}, { replace: true })
@@ -197,6 +199,14 @@ export default function Catalog() {
                   />
                 </label>
               </div>
+            </fieldset>
+
+            <fieldset className="filters__group">
+              <legend>Акции</legend>
+              <label className="checkbox">
+                <input type="checkbox" checked={promoOnly} onChange={(event) => setPromoOnly(event.target.checked)} />
+                <span>Только по акции</span>
+              </label>
             </fieldset>
 
             <fieldset className="filters__group">

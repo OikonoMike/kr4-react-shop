@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { useEffect, useRef, useState } from 'react'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
 import { BRAND } from '../data/catalog.js'
 import { useStore } from '../context/StoreContext.jsx'
 import {
@@ -22,10 +22,13 @@ const MAIN_LINKS = [
   { to: '/contacts', label: 'Контакты' },
 ]
 
-export default function Header({ onSearchOpen }) {
+export default function Header() {
   const { cartCount, favorites, compare, theme, toggleTheme } = useStore()
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const [query, setQuery] = useState('')
+  const searchRef = useRef(null)
+  const navigate = useNavigate()
   const location = useLocation()
 
   useEffect(() => {
@@ -37,6 +40,20 @@ export default function Header({ onSearchOpen }) {
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+
+  useEffect(() => {
+    const onSlash = (event) => {
+      const element = document.activeElement
+      const typing =
+        element && (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA' || element.isContentEditable)
+      if (event.key === '/' && !typing) {
+        event.preventDefault()
+        searchRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onSlash)
+    return () => window.removeEventListener('keydown', onSlash)
   }, [])
 
   useEffect(() => {
@@ -68,10 +85,33 @@ export default function Header({ onSearchOpen }) {
           <span className="visually-hidden">— на главную</span>
         </Link>
 
-        <button type="button" className="search-trigger" onClick={onSearchOpen} aria-label="Поиск по сайту">
+        <form
+          className="header-search"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault()
+            const value = query.trim()
+            navigate(value ? `/catalog?q=${encodeURIComponent(value)}` : '/catalog')
+            setQuery('')
+          }}
+        >
           <IconSearch width="20" height="20" />
-          <span>Найти</span>
-        </button>
+          <label className="visually-hidden" htmlFor="header-search-input">
+            Поиск по каталогу
+          </label>
+          <input
+            id="header-search-input"
+            ref={searchRef}
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Поиск по каталогу"
+            autoComplete="off"
+          />
+          <button type="submit" className="btn btn--primary btn--sm">
+            Найти
+          </button>
+        </form>
 
         <div className="header-actions">
           <button
@@ -137,6 +177,33 @@ export default function Header({ onSearchOpen }) {
             <IconClose />
           </button>
         </div>
+        <form
+          className="header-search header-search--mobile"
+          role="search"
+          onSubmit={(event) => {
+            event.preventDefault()
+            const value = query.trim()
+            navigate(value ? `/catalog?q=${encodeURIComponent(value)}` : '/catalog')
+            setQuery('')
+            setMenuOpen(false)
+          }}
+        >
+          <IconSearch width="18" height="18" />
+          <label className="visually-hidden" htmlFor="mobile-search-input">
+            Поиск по каталогу
+          </label>
+          <input
+            id="mobile-search-input"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Поиск по каталогу"
+            autoComplete="off"
+          />
+          <button type="submit" className="btn btn--primary btn--sm">
+            Найти
+          </button>
+        </form>
         <nav aria-label="Мобильное меню">
           <ul className="mobile-menu__list">
             {MAIN_LINKS.map((link) => (
