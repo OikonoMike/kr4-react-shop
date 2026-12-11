@@ -35,7 +35,7 @@ export default function ProductPage() {
       <div className="page">
         <div className="shell empty">
           <h1>Товар не найден</h1>
-          <p>Возможно, ссылка устарела. Вернитесь в каталог — там 18 демонстрационных товаров.</p>
+          <p>Возможно, ссылка устарела. Вернитесь в каталог и выберите деталь заново.</p>
           <Link to="/catalog" className="btn btn--primary">
             В каталог
           </Link>
@@ -60,7 +60,7 @@ export default function ProductPage() {
       await navigator.clipboard.writeText(window.location.href)
       setShareNotice('Ссылка скопирована')
     } catch (error) {
-      setShareNotice('Скопируйте адрес из строки браузера')
+      setShareNotice('Не удалось скопировать ссылку')
     }
   }
 
@@ -188,7 +188,7 @@ export default function ProductPage() {
                 <IconTruck width="20" height="20" />
                 <span>
                   <strong>Доставка от 1 дня</strong>
-                  <small>Бесплатно от 5 000 ₽</small>
+                  <small>Самовывоз бесплатно</small>
                 </span>
               </li>
               <li>
@@ -320,7 +320,7 @@ export default function ProductPage() {
                 <h2>Доставка и выдача</h2>
                 <p>
                   Заказ собирается на складе в Москве в день оплаты. Курьер привезёт на следующий день, в пункт выдачи —
-                  от одного дня. Бесплатно при заказе от {formatPrice(5000)}.
+                  от одного дня, самовывоз бесплатный.
                 </p>
                 <ul className="check-list">
                   <li>

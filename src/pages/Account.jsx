@@ -14,43 +14,74 @@ const TABS = [
   { id: 'favorites', label: 'Избранное' },
 ]
 
+const PHONE_RE = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[a-zA-Zа-яА-Я]{2,}$/
+
+function formatPhone(raw) {
+  let digits = raw.replace(/\D/g, '')
+  if (digits.startsWith('8')) digits = `7${digits.slice(1)}`
+  if (!digits.startsWith('7')) digits = `7${digits}`
+  digits = digits.slice(0, 11)
+  const parts = ['+7', digits.slice(1, 4), digits.slice(4, 7), digits.slice(7, 9), digits.slice(9, 11)]
+  let result = parts[0]
+  if (parts[1]) result += ` (${parts[1]}`
+  if (parts[1].length === 3) result += ')'
+  if (parts[2]) result += ` ${parts[2]}`
+  if (parts[3]) result += `-${parts[3]}`
+  if (parts[4]) result += `-${parts[4]}`
+  return result
+}
+
 export default function Account() {
   const [params, setParams] = useSearchParams()
   const tab = TABS.some((item) => item.id === params.get('tab')) ? params.get('tab') : 'profile'
   const { orders, favorites, compare, cartCount } = useStore()
   const [session, setSession] = useState(() => readSession())
   const [mode, setMode] = useState('login')
-  const [form, setForm] = useState({ name: '', email: '', password: '' })
+  const [form, setForm] = useState({ name: '', email: '', phone: '', password: '', confirm: '', consent: false })
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [editing, setEditing] = useState(false)
+  const [editForm, setEditForm] = useState({ name: '', email: '', phone: '' })
+  const [editError, setEditError] = useState('')
+  const [editBusy, setEditBusy] = useState(false)
 
   const favoriteProducts = favorites.map((id) => PRODUCT_BY_ID[id]).filter(Boolean)
-
-  const resetData = () => {
-    ;['gm:cart', 'gm:favorites', 'gm:compare', 'gm:orders', 'gm:reviews', 'gm:promo'].forEach((key) =>
-      localStorage.removeItem(key),
-    )
-    window.location.reload()
-  }
 
   const submitAuth = async (event) => {
     event.preventDefault()
     setError('')
+
+    if (mode === 'register') {
+      if (form.name.trim().length < 2) return setError('Укажите имя — минимум 2 символа')
+      if (!EMAIL_RE.test(form.email.trim())) return setError('Проверьте адрес почты')
+      if (form.phone && !PHONE_RE.test(form.phone)) return setError('Телефон в формате +7 (999) 123-45-67')
+      if (form.password.length < 6) return setError('Пароль должен быть не короче 6 символов')
+      if (form.password !== form.confirm) return setError('Пароли не совпадают')
+      if (!form.consent) return setError('Подтвердите согласие на обработку данных')
+    } else {
+      if (!form.email.trim() || !form.password) return setError('Введите почту и пароль')
+    }
+
     setBusy(true)
     try {
-      const payload =
+      const result =
         mode === 'login'
-          ? { email: form.email, password: form.password }
-          : { name: form.name, email: form.email, password: form.password }
-      const result = mode === 'login' ? await api.login(payload) : await api.register(payload)
+          ? await api.login({ email: form.email, password: form.password })
+          : await api.register({
+              name: form.name,
+              email: form.email,
+              phone: form.phone,
+              password: form.password,
+            })
       const next = { token: result.token, user: result.user }
       saveSession(next)
       setSession(next)
-      setForm({ name: '', email: '', password: '' })
+      setForm({ name: '', email: '', phone: '', password: '', confirm: '', consent: false })
     } catch (requestError) {
       setError(
         requestError.name === 'AbortError'
-          ? 'Сервер не отвечает. Запустите API: cd go && go run .'
+          ? 'Сервис временно недоступен. Попробуйте позже.'
           : requestError.message,
       )
     } finally {
@@ -59,11 +90,47 @@ export default function Account() {
   }
 
   const logout = async () => {
-    if (session?.token) {
-      api.logout(session.token).catch(() => {})
-    }
+    if (session?.token) api.logout(session.token).catch(() => {})
     clearSession()
     setSession(null)
+  }
+
+  const startEdit = () => {
+    setEditForm({
+      name: session.user.name,
+      email: session.user.email,
+      phone: session.user.phone || '',
+    })
+    setEditError('')
+    setEditing(true)
+  }
+
+  const saveEdit = async (event) => {
+    event.preventDefault()
+    if (editForm.name.trim().length < 2) return setEditError('Имя должно быть не короче 2 символов')
+    if (!EMAIL_RE.test(editForm.email.trim())) return setEditError('Проверьте адрес почты')
+    if (editForm.phone && !PHONE_RE.test(editForm.phone)) return setEditError('Телефон в формате +7 (999) 123-45-67')
+
+    setEditBusy(true)
+    try {
+      const result = await api.updateProfile(session.token, {
+        name: editForm.name.trim(),
+        email: editForm.email.trim(),
+        phone: editForm.phone,
+      })
+      const next = { token: session.token, user: result.user }
+      saveSession(next)
+      setSession(next)
+      setEditing(false)
+    } catch (requestError) {
+      setEditError(
+        requestError.name === 'AbortError'
+          ? 'Сервис временно недоступен. Попробуйте позже.'
+          : requestError.message,
+      )
+    } finally {
+      setEditBusy(false)
+    }
   }
 
   return (
@@ -130,37 +197,88 @@ export default function Account() {
                 Выйти
               </button>
             ) : null}
-            <button type="button" className="btn btn--ghost btn--sm btn--block" onClick={resetData}>
-              Сбросить демо-данные
-            </button>
           </aside>
 
           <div className="account-main">
             {tab === 'profile' ? (
               session ? (
                 <section className="panel" aria-labelledby="profile-title">
-                  <h2 id="profile-title">Профиль</h2>
-                  <dl className="profile-grid">
-                    <div>
-                      <dt>Имя</dt>
-                      <dd>{session.user.name}</dd>
-                    </div>
-                    <div>
-                      <dt>Почта</dt>
-                      <dd>{session.user.email}</dd>
-                    </div>
-                    <div>
-                      <dt>Любимый пункт выдачи</dt>
-                      <dd>{PICKUP_POINTS[0].name}</dd>
-                    </div>
-                    <div>
-                      <dt>Скидка</dt>
-                      <dd>10% по промокоду GARAGE10</dd>
-                    </div>
-                  </dl>
-                  <p className="muted">
-                    Аккаунт хранится на сервере Go: регистрация, вход и выход выполняются через REST API.
-                  </p>
+                  <div className="panel__head">
+                    <h2 id="profile-title">Профиль</h2>
+                    {!editing ? (
+                      <button type="button" className="icon-btn" onClick={startEdit} aria-label="Редактировать профиль">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+                          <path d="M4 20h4l10-10-4-4L4 16v4Z" />
+                          <path d="m13.5 6.5 4 4" />
+                        </svg>
+                      </button>
+                    ) : null}
+                  </div>
+
+                  {editing ? (
+                    <form className="profile-edit" onSubmit={saveEdit} noValidate>
+                      <div className="field">
+                        <label htmlFor="edit-name">Имя</label>
+                        <input
+                          id="edit-name"
+                          value={editForm.name}
+                          onChange={(event) => setEditForm({ ...editForm, name: event.target.value })}
+                        />
+                      </div>
+                      <div className="field">
+                        <label htmlFor="edit-email">Почта</label>
+                        <input
+                          id="edit-email"
+                          type="email"
+                          value={editForm.email}
+                          onChange={(event) => setEditForm({ ...editForm, email: event.target.value })}
+                        />
+                      </div>
+                      <div className="field">
+                        <label htmlFor="edit-phone">Телефон</label>
+                        <input
+                          id="edit-phone"
+                          type="tel"
+                          value={editForm.phone}
+                          onChange={(event) => setEditForm({ ...editForm, phone: formatPhone(event.target.value) })}
+                          placeholder="+7 (900) 123-45-67"
+                        />
+                      </div>
+                      {editError ? (
+                        <p className="form-error" role="alert">
+                          {editError}
+                        </p>
+                      ) : null}
+                      <div className="panel__actions">
+                        <button type="submit" className="btn btn--primary btn--sm" disabled={editBusy}>
+                          {editBusy ? 'Сохраняем…' : 'Сохранить'}
+                        </button>
+                        <button type="button" className="btn btn--ghost btn--sm" onClick={() => setEditing(false)}>
+                          Отмена
+                        </button>
+                      </div>
+                    </form>
+                  ) : (
+                    <dl className="profile-grid">
+                      <div>
+                        <dt>Имя</dt>
+                        <dd>{session.user.name}</dd>
+                      </div>
+                      <div>
+                        <dt>Почта</dt>
+                        <dd>{session.user.email}</dd>
+                      </div>
+                      <div>
+                        <dt>Телефон</dt>
+                        <dd>{session.user.phone ? session.user.phone : '—'}</dd>
+                      </div>
+                      <div>
+                        <dt>Пункт выдачи</dt>
+                        <dd>{PICKUP_POINTS[0].name}</dd>
+                      </div>
+                    </dl>
+                  )}
+
                   <div className="panel__actions">
                     <Link to="/pickup" className="btn btn--primary btn--sm">
                       Пункт выдачи
@@ -198,43 +316,87 @@ export default function Account() {
                       Регистрация
                     </button>
                   </div>
-                  <h2 id="auth-title">{mode === 'login' ? 'Вход в личный кабинет' : 'Создание аккаунта'}</h2>
+                  <h2 id="auth-title">{mode === 'login' ? 'Вход в личный кабинет' : 'Регистрация'}</h2>
                   <form className="auth__form" onSubmit={submitAuth} noValidate>
                     {mode === 'register' ? (
                       <div className="field">
-                        <label htmlFor="auth-name">Имя</label>
+                        <label htmlFor="auth-name">
+                          Имя <span className="req">*</span>
+                        </label>
                         <input
                           id="auth-name"
                           value={form.name}
                           onChange={(event) => setForm({ ...form, name: event.target.value })}
                           autoComplete="name"
-                          placeholder="Михаил"
+                          placeholder="Как вас зовут"
                         />
                       </div>
                     ) : null}
                     <div className="field">
-                      <label htmlFor="auth-email">Почта</label>
+                      <label htmlFor="auth-email">
+                        E-mail <span className="req">*</span>
+                      </label>
                       <input
                         id="auth-email"
                         type="email"
                         value={form.email}
                         onChange={(event) => setForm({ ...form, email: event.target.value })}
                         autoComplete="email"
-                        placeholder="you@example.ru"
+                        placeholder="example@mail.ru"
                       />
                     </div>
+                    {mode === 'register' ? (
+                      <div className="field">
+                        <label htmlFor="auth-phone">Телефон</label>
+                        <input
+                          id="auth-phone"
+                          type="tel"
+                          value={form.phone}
+                          onChange={(event) => setForm({ ...form, phone: formatPhone(event.target.value) })}
+                          autoComplete="tel"
+                          placeholder="+7 (900) 123-45-67"
+                        />
+                      </div>
+                    ) : null}
                     <div className="field">
-                      <label htmlFor="auth-password">Пароль</label>
+                      <label htmlFor="auth-password">
+                        Пароль <span className="req">*</span>
+                      </label>
                       <input
                         id="auth-password"
                         type="password"
                         value={form.password}
                         onChange={(event) => setForm({ ...form, password: event.target.value })}
                         autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
-                        placeholder="Не короче 6 символов"
-                        aria-describedby="auth-hint"
                       />
+                      {mode === 'register' ? <p className="field__hint">Не короче 6 символов</p> : null}
                     </div>
+                    {mode === 'register' ? (
+                      <>
+                        <div className="field">
+                          <label htmlFor="auth-confirm">
+                            Повторите пароль <span className="req">*</span>
+                          </label>
+                          <input
+                            id="auth-confirm"
+                            type="password"
+                            value={form.confirm}
+                            onChange={(event) => setForm({ ...form, confirm: event.target.value })}
+                            autoComplete="new-password"
+                          />
+                        </div>
+                        <label className="checkbox checkbox--consent">
+                          <input
+                            type="checkbox"
+                            checked={form.consent}
+                            onChange={(event) => setForm({ ...form, consent: event.target.checked })}
+                          />
+                          <span>
+                            Я согласен на обработку данных <span className="req">*</span>
+                          </span>
+                        </label>
+                      </>
+                    ) : null}
                     {error ? (
                       <p className="form-error" role="alert">
                         {error}
@@ -243,10 +405,6 @@ export default function Account() {
                     <button type="submit" className="btn btn--primary btn--block" disabled={busy}>
                       {busy ? 'Отправляем…' : mode === 'login' ? 'Войти' : 'Зарегистрироваться'}
                     </button>
-                    <p className="field__hint" id="auth-hint">
-                      Проверка логина и пароля выполняется на Go-сервере по адресу {api.base}. Запуск:{' '}
-                      <code>cd go &amp;&amp; go run .</code>
-                    </p>
                   </form>
                 </section>
               )

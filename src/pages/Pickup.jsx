@@ -15,7 +15,7 @@ export default function Pickup() {
             <p className="kicker">Москва · проспект Вернадского</p>
             <h1>Пункт выдачи заказов</h1>
             <p className="page__lead">
-              Примерьте деталь, проверьте комплектность и оплатите картой на месте. Хранение заказа — 7 дней, выдача
+              Проверьте комплектность и оплатите картой на месте. Хранение заказа — 7 дней, выдача
               работает до 22:00.
             </p>
           </div>
@@ -23,25 +23,13 @@ export default function Pickup() {
 
         <div className="pickup-layout">
           <div className="pickup-map-wrap">
-            <div
-              className="pickup-map"
-              role="img"
-              aria-label="Схема расположения пункта выдачи Гараж-Маркета: Москва, проспект Вернадского, 78, рядом с метро Юго-Западная"
-            >
-              <div className="pickup-map__grid" aria-hidden="true" />
-              <svg className="pickup-map__roads" viewBox="0 0 600 480" aria-hidden="true" preserveAspectRatio="none">
-                <circle cx="300" cy="240" r="96" fill="none" stroke="#e3b354" strokeOpacity="0.45" strokeWidth="6" />
-                <circle cx="300" cy="240" r="152" fill="none" stroke="#e3b354" strokeOpacity="0.18" strokeWidth="4" />
-                <path d="M0 300 Q160 260 300 300 T600 280" stroke="#5b636d" strokeWidth="10" fill="none" opacity="0.6" />
-                <path d="M300 0 V480" stroke="#5b636d" strokeWidth="8" opacity="0.4" />
-                <path d="M60 0 Q140 180 120 480" stroke="#5b636d" strokeWidth="8" opacity="0.35" />
-                <path d="M460 0 Q520 200 560 480" stroke="#5b636d" strokeWidth="8" opacity="0.35" />
-              </svg>
-              <span className="map-pin is-active" style={{ left: '44%', top: '46%' }} aria-hidden="true">
-                <IconPin width="16" height="16" />
-              </span>
-              <span className="pickup-map__legend">Схема условная · проспект Вернадского, 78</span>
-            </div>
+            <iframe
+              className="pickup-map pickup-map--live"
+              title="Яндекс Карта: пункт выдачи Гараж-Маркет, Москва, проспект Вернадского, 78"
+              src="https://yandex.ru/map-widget/v1/?text=%D0%9C%D0%BE%D1%81%D0%BA%D0%B2%D0%B0%2C%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%20%D0%92%D0%B5%D1%80%D0%BD%D0%B0%D0%B4%D1%81%D0%BA%D0%BE%D0%B3%D0%BE%2C%2078&z=16"
+              loading="lazy"
+              allowFullScreen
+            />
             <p className="pickup-map__hint">Пункт выдачи — в пяти минутах пешком от метро «Юго-Западная».</p>
           </div>
 

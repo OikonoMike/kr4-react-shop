@@ -248,7 +248,7 @@ export default function Catalog() {
             {visible.length === 0 ? (
               <div className="empty">
                 <h2>Ничего не нашлось</h2>
-                <p>Ослабьте фильтры или сбросьте их — в каталоге 18 демонстрационных товаров.</p>
+                <p>Ослабьте фильтры или сбросьте их — в каталоге есть подходящие детали.</p>
                 <button type="button" className="btn btn--primary" onClick={reset}>
                   Сбросить фильтры
                 </button>

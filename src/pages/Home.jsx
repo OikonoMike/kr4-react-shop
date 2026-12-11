@@ -20,7 +20,7 @@ const FEATURES = [
   {
     icon: IconTruck,
     title: 'Доставка от 1 дня',
-    text: 'Со склада в Москве в пункт выдачи на проспекте Вернадского. От 5 000 ₽ — бесплатно.',
+    text: 'Самовывоз из пункта на проспекте Вернадского — бесплатно. Курьером — от 8 000 ₽.',
   },
   {
     icon: IconWrench,
@@ -125,7 +125,7 @@ export default function Home() {
               <div>
                 <dt>Средний рейтинг</dt>
                 <dd>
-                  <span aria-hidden="true">★</span> {average.toFixed(1).replace('.', ',')} <span>/ 5</span>
+                  <span className="stat-star" aria-hidden="true">★</span> {average.toFixed(1).replace('.', ',')} <span>/ 5</span>
                 </dd>
               </div>
             </dl>
@@ -357,7 +357,7 @@ export default function Home() {
             <details>
               <summary>Сколько идёт доставка в пункт выдачи?</summary>
               <p>
-                От одного дня. Бесплатно при заказе от 5 000 ₽, курьером по Москве — 490 ₽. Заказ хранится в пункте
+                Самовывоз бесплатный, от одного дня. Курьером по Москве — 490 ₽, бесплатно от 8 000 ₽. Заказ хранится в пункте
                 выдачи семь дней.
               </p>
             </details>

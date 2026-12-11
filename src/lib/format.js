@@ -5,7 +5,7 @@ export const priceFormatter = new Intl.NumberFormat('ru-RU', {
 })
 
 export function formatPrice(value) {
-  return priceFormatter.format(value).replace(/\u00a0/g, ' ')
+  return priceFormatter.format(value)
 }
 
 export function discountPercent(price, oldPrice) {
@@ -34,9 +34,9 @@ export function shortDescription(text, limit = 96) {
   return `${cut.slice(0, lastSpace > 40 ? lastSpace : limit).trim()}…`
 }
 
-export function deliveryCost(total) {
-  if (total >= 5000) return 0
-  return 390
+export function deliveryCost(total, method = 'pickup') {
+  if (method === 'pickup') return 0
+  return total >= 8000 ? 0 : 490
 }
 
 export function orderStatusLabel(status) {

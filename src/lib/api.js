@@ -30,6 +30,7 @@ export const api = {
   register: (payload) => request('/api/auth/register', { method: 'POST', body: payload }),
   login: (payload) => request('/api/auth/login', { method: 'POST', body: payload }),
   me: (token) => request('/api/auth/me', { token }),
+  updateProfile: (token, payload) => request('/api/auth/profile', { method: 'PUT', token, body: payload }),
   logout: (token) => request('/api/auth/logout', { method: 'POST', token }),
   cartTotal: (payload) => request('/api/cart/total', { method: 'POST', body: payload }),
   averageRating: (ratings) => request('/api/reviews/average', { method: 'POST', body: { ratings } }),

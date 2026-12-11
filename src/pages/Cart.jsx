@@ -216,19 +216,6 @@ export default function Cart() {
               </div>
             </dl>
 
-            {totals.base < 5000 ? (
-              <div className="delivery-progress">
-                <p>
-                  До бесплатной доставки: <strong>{formatPrice(5000 - totals.base)}</strong>
-                </p>
-                <div className="progress" aria-hidden="true">
-                  <span style={{ width: `${Math.min(100, (totals.base / 5000) * 100)}%` }} />
-                </div>
-              </div>
-            ) : (
-              <p className="delivery-free">Доставка бесплатная — заказ больше 5 000 ₽</p>
-            )}
-
             <form className="promo-form" onSubmit={applyPromo}>
               <label htmlFor="promo">Промокод</label>
               <div className="promo-form__row">
@@ -264,10 +251,6 @@ export default function Cart() {
             <Link to="/catalog" className="btn btn--ghost btn--block">
               Продолжить покупки
             </Link>
-            <p className="cart-summary__note">
-              Нажимая «Оформить заказ», вы переходите к выбору пункта выдачи и оплаты. Оплата не проводится — это учебный
-              проект.
-            </p>
           </aside>
         </div>
       </div>

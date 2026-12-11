@@ -70,6 +70,7 @@ export default function Header({ onSearchOpen }) {
 
         <button type="button" className="search-trigger" onClick={onSearchOpen} aria-label="Поиск по сайту">
           <IconSearch width="20" height="20" />
+          <span>Найти</span>
         </button>
 
         <div className="header-actions">
@@ -93,9 +94,8 @@ export default function Header({ onSearchOpen }) {
             <IconCart />
             {cartCount > 0 ? <span className="icon-btn__badge">{cartCount}</span> : null}
           </Link>
-          <Link className="header-login" to="/account" aria-label="Личный кабинет">
-            <IconUser width="20" height="20" />
-            <span>Войти</span>
+          <Link className="icon-btn" to="/account" aria-label="Личный кабинет">
+            <IconUser />
           </Link>
           <button
             type="button"

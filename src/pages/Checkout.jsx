@@ -273,7 +273,7 @@ export default function Checkout() {
                     onChange={() => update('method', 'pickup')}
                   />
                   <strong>Пункт выдачи</strong>
-                  <small>Бесплатно от 5 000 ₽, от 1 дня</small>
+                  <small>Самовывоз бесплатно, от 1 дня</small>
                 </label>
                 <label className={`tile${form.method === 'courier' ? ' is-active' : ''}`}>
                   <input
@@ -318,7 +318,7 @@ export default function Checkout() {
             </fieldset>
 
             <p className="checkout-note">
-              Бесплатная доставка по Москве и МО при заказе от 8 000 ₽. В пункт выдачи — от 5 000 ₽.
+              Самовывоз бесплатный. Курьером по Москве и МО — 490 ₽, бесплатно от 8 000 ₽.
             </p>
 
             <fieldset className="checkout-form__group">
@@ -421,9 +421,6 @@ export default function Checkout() {
                 <dd>{money(totals.total)}</dd>
               </div>
             </dl>
-            <p className="checkout-summary__note">
-              Оплата не списывается: проект учебный, данные хранятся локально в браузере.
-            </p>
             <Link to="/cart" className="link-arrow">
               Изменить корзину
             </Link>

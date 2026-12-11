@@ -23,7 +23,7 @@ export default function Delivery() {
           <article className="info-card">
             <IconTruck width="24" height="24" />
             <h2>Пункт выдачи</h2>
-            <p>От одного дня. Бесплатно при заказе от {formatPrice(5000)}. Хранение — семь дней.</p>
+            <p>От одного дня и бесплатно. Хранение — семь дней.</p>
           </article>
           <article className="info-card">
             <IconTruck width="24" height="24" />
