@@ -4507,3 +4507,164 @@ input[type='search']::-webkit-search-cancel-button {
   font-size: 14px;
   color: var(--muted);
 }
+/* ---------- шапка и футер в стиле Ольхи ---------- */
+
+.header-main {
+  min-height: 76px;
+}
+
+.header-login {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.header-login:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.main-nav {
+  border-top: 1px solid var(--line);
+}
+
+.main-nav__inner {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.main-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 8px 0;
+}
+
+.main-nav__link {
+  display: inline-block;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color 0.2s, background 0.2s;
+}
+
+.main-nav__link:hover {
+  color: var(--text);
+  background: var(--panel-2);
+}
+
+.main-nav__link.is-active {
+  color: var(--gold);
+  background: var(--gold-soft);
+  font-weight: 600;
+}
+
+.footer-grid {
+  grid-template-columns: 1.4fr 1fr 1.2fr;
+  gap: 44px;
+}
+
+.footer-brand {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.footer-brand p {
+  max-width: 360px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer-bottom {
+  margin-top: 32px;
+  padding-block: 18px 92px;
+  border-top: 1px solid var(--line);
+}
+
+.footer-bottom__copyright {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.social-pill {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.social-pill:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.to-top {
+  right: 20px;
+  bottom: 92px;
+  left: auto;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  color: var(--gold);
+  box-shadow: var(--shadow-soft);
+}
+
+.to-top:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #17130b;
+}
+
+@media (max-width: 860px) {
+  .main-nav {
+    display: none;
+  }
+
+  .header-login span {
+    display: none;
+  }
+
+  .header-login {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+}
+
+@media (max-width: 560px) {
+  .to-top {
+    right: 14px;
+    bottom: 78px;
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (max-width: 560px) {
+  .header-login {
+    display: none;
+  }
+}

@@ -20,8 +20,7 @@ export function ToTop() {
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Вернуться наверх страницы"
     >
-      <IconArrowUp width="18" height="18" />
-      Наверх
+      <IconArrowUp width="20" height="20" />
     </button>
   )
 }

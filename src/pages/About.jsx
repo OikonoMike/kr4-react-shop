@@ -2,81 +2,50 @@ import { Link } from 'react-router-dom'
 import { BRAND } from '../data/catalog.js'
 import { Breadcrumbs } from '../components/ui.jsx'
 import { IconCheck, IconShield, IconTruck, IconWrench } from '../components/icons.jsx'
-import { formatPrice, discountPercent, stockStatus } from '../lib/format.js'
-import { PRODUCTS } from '../data/catalog.js'
-
-const sample = PRODUCTS[0]
-
-const DEMO_ROWS = [
-  { field: 'Строка', code: 'sample.name', value: sample.name, type: 'string' },
-  { field: 'Длина строки', code: 'sample.name.length', value: `${sample.name.length} символов`, type: 'number' },
-  { field: 'Число', code: 'sample.price', value: formatPrice(sample.price), type: 'number' },
-  { field: 'Логическое', code: 'sample.stock > 0', value: sample.stock > 0 ? 'true' : 'false', type: 'boolean' },
-  {
-    field: 'Объект',
-    code: 'sample.specs[0]',
-    value: `${sample.specs[0].label}: ${sample.specs[0].value}`,
-    type: 'object',
-  },
-  {
-    field: 'Арифметика и сравнение',
-    code: 'oldPrice - price, price < oldPrice',
-    value: `${formatPrice(sample.oldPrice - sample.price)}, ${sample.price < sample.oldPrice}`,
-    type: 'number / boolean',
-  },
-  {
-    field: 'Логические операторы',
-    code: 'stock > 0 && price < 80000',
-    value: String(sample.stock > 0 && sample.price < 80000),
-    type: 'boolean',
-  },
-  { field: 'Функция скидки', code: 'discountPercent()', value: `${discountPercent(sample.price, sample.oldPrice)}%`, type: 'function' },
-  { field: 'Функция статуса', code: 'stockStatus()', value: stockStatus(sample.stock).label, type: 'function' },
-]
+import { formatPrice } from '../lib/format.js'
 
 export default function About() {
   return (
     <div className="page">
       <div className="shell">
-        <Breadcrumbs items={[{ label: 'О магазине' }]} />
+        <Breadcrumbs items={[{ label: 'О нас' }]} />
         <header className="page__head">
           <div>
-            <p className="kicker">О проекте</p>
-            <h8>Гараж-Маркет</h8>
+            <p className="kicker">О нас</p>
+            <h1>Гараж-Маркет</h1>
             <p className="page__lead">
-              Учебный маркетплейс автозапчастей: каталог, корзина, сравнение, избранное, пункты выдачи и оформление
-              заказа. Всё работает в браузере, без сервера и без оплаты.
+              Маркетплейс автозапчастей для повседневного ремонта и планового обслуживания: тормозная система, фильтры,
+              масла, электрика и подвеска с гарантией и доставкой в пункт выдачи.
             </p>
           </div>
         </header>
 
         <div className="about-grid">
           <section className="panel" aria-labelledby="about-story">
-            <h2 id="about-story">Что это за сайт</h2>
+            <h2 id="about-story">Что мы делаем</h2>
             <p>
-              «Гараж-Маркет» — собирательный образ маркетплейса автозапчастей: восемнадцать демонстрационных товаров,
-              еесть категорий и восемь пунктов выдачи в Москве. Покупатель находит деталь по артикулу, сверяет
-              совместимость, добавляет в корзину и выбирает, где забрать заказ.
+              «Гараж-Маркет» помогает подобрать деталь без ошибок: в карточке товара указаны артикул, характеристики и
+              совместимость с моделями автомобилей. Покупатель находит нужное по артикулу, сверяет данные и добавляет
+              товар в корзину.
             </p>
             <p>
-              Проект сделан на React: страницы собираются из компонентов, состояние корзины и избранного хранится в
-              контексте и сохраняется в <code>localStorage</code>. Это позволяет закрыть требования контрольных работ
-              №4 и №5 одним приложением.
+              В каталоге 18 товаров в шести категориях, у каждой позиции — официальная гарантия производителя и срок
+              возврата. Забрать заказ можно в пункте выдачи на проспекте Вернадского, 78.
             </p>
             <ul className="check-list">
               <li>
-                <IconCheck width="88" height="88" /> 88 товаров, 6 категорий, 8 ПВЗ
+                <IconCheck width="18" height="18" /> 18 товаров в шести категориях
               </li>
               <li>
-                <IconCheck width="88" height="88" /> Корзина, избранное, сравнение, поиск, темы, уведомления
+                <IconCheck width="18" height="18" /> Гарантия от 12 до 36 месяцев
               </li>
               <li>
-                <IconCheck width="88" height="88" /> Адаптив от 360 до 8440 px, доступность и Lighthouse
+                <IconCheck width="18" height="18" /> Проверка детали до оплаты в пункте выдачи
               </li>
             </ul>
           </section>
 
-          <section className="panel" aria-labelledby="about-contacts">
+          <section className="panel" id="contacts" aria-labelledby="about-contacts">
             <h2 id="about-contacts">Контакты</h2>
             <address className="contact-list">
               <p>
@@ -84,12 +53,12 @@ export default function About() {
                 <strong>{BRAND.address}</strong>
               </p>
               <p>
-                <span>Режим работы</span>
-                <strong>{BRAND.hours}</strong>
-              </p>
-              <p>
                 <span>Телефон</span>
                 <a href={BRAND.phoneHref}>{BRAND.phone}</a>
+              </p>
+              <p>
+                <span>Время работы</span>
+                <strong>{BRAND.hours}</strong>
               </p>
               <p>
                 <span>Почта</span>
@@ -97,7 +66,7 @@ export default function About() {
               </p>
             </address>
             <Link to="/pickup" className="btn btn--primary btn--sm">
-              Пункты выдачи на схеме
+              Пункт выдачи на схеме
             </Link>
           </section>
         </div>
@@ -128,7 +97,7 @@ export default function About() {
             <article className="info-card">
               <IconWrench width="24" height="24" />
               <h3>Проверка детали</h3>
-              <p>Вскрыть упаковку и сверить артикул можно до оплаты в пунктах с отметкой «Примерка».</p>
+              <p>Вскрыть упаковку и сверить артикул можно до оплаты в пункте выдачи.</p>
             </article>
           </div>
         </section>
@@ -142,90 +111,31 @@ export default function About() {
           </header>
           <div className="panel">
             <p>
-              Гарантия производителя — от 82 до 36 месяцев, срок указан в карточке товара. Если деталь не подоела,
-              вернуть её можно в течение 84 дней: упаковка должна быть целой, следов установки — нет.
+              Гарантия производителя — от 12 до 36 месяцев, срок указан в карточке товара. Если деталь не подошла,
+              вернуть её можно в течение 14 дней: упаковка должна быть целой, следов установки — нет.
             </p>
             <p className="muted">
-              Возврат оформляется в любом пункте выдачи или через личный кабинет. Деньги возвращаются на карту в течение
-              трёх рабочих дней.
+              Возврат оформляется в пункте выдачи или через личный кабинет. Деньги возвращаются на карту в течение трёх
+              рабочих дней.
             </p>
           </div>
         </section>
 
-        <section className="section section--tight" id="accessibility" aria-labelledby="a88y-title">
-          <header className="section__head">
-            <div>
-              <p className="kicker">Доступность</p>
-              <h2 id="a88y-title">Сайт для всех</h2>
-            </div>
-          </header>
-          <div className="panel">
-            <p>
-              Навигация доступна с клавиатуры: в начале страницы есть ссылка «Перейти к содержимому», у всех
-              интерактивных элементов видимый фокус. У изображений товаров — подробные альтернативные описания, у форм —
-              связанные подписи и сообщения об оеибках через <code>aria-describedby</code>.
-            </p>
-            <p>
-              Контраст текста проверен для светлой и тёмной темы. Отчёт Lighthouse Accessibility сохранён в папке{' '}
-              <code>lighthouse/</code> репозитория.
-            </p>
-          </div>
-        </section>
-
-        <section className="section section--tight" aria-labelledby="js-title">
-          <header className="section__head">
-            <div>
-              <p className="kicker">Практика 84</p>
-              <h2 id="js-title">JavaScript: типы, операторы, функции</h2>
-            </div>
-          </header>
-          <p className="muted">
-            При загрузке сайта эти же строки выводятся в консоль браузера через <code>console.group</code> и{' '}
-            <code>console.table</code> — откройте DevTools на вкладке Console.
-          </p>
-          <div className="table-wrap">
-            <table className="spec-table">
-              <caption>Демонстрация типов данных, операторов и функций форматирования</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Что проверяем</th>
-                  <th scope="col">Выражение</th>
-                  <th scope="col">Результат</th>
-                  <th scope="col">Тип</th>
-                </tr>
-              </thead>
-              <tbody>
-                {DEMO_ROWS.map((row) => (
-                  <tr key={row.code}>
-                    <th scope="row">{row.field}</th>
-                    <td>
-                      <code>{row.code}</code>
-                    </td>
-                    <td>{row.value}</td>
-                    <td>{row.type}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section className="section section--tight" id="privacy" aria-labelledby="privacy-title">
+        <section className="section section--tight" id="requisites" aria-labelledby="requisites-title">
           <header className="section__head">
             <div>
               <p className="kicker">Документы</p>
-              <h2 id="privacy-title">Политика конфиденциальности</h2>
+              <h2 id="requisites-title">Реквизиты</h2>
             </div>
           </header>
           <div className="panel">
             <p>
-              Сайт не отправляет данные на сервер: корзина, избранное, заказы и отзывы хранятся в{' '}
-              <code>localStorage</code> браузера. Очистить их можно в личном кабинете кнопкой «Очистить локальные
-              данные».
+              «Гараж-Маркет» — учебный проект по дисциплине «Фронтенд и бэкенд разработка». Слепцов Михаил Романович,
+              группа ЭФБО-09-25.
             </p>
             <p className="muted">
-              Проект выполнен в учебных целях: Слепцов Михаил Романович, группа ЭФБО-09-25, дисциплина «Фронтенд и
-              бэкенд разработка».
+              Сайт не собирает персональные данные: корзина, избранное и заказы сохраняются только в браузере
+              посетителя.
             </p>
           </div>
         </section>
