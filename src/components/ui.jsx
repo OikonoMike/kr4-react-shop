@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { CATEGORY_BY_ID } from '../data/catalog.js'
-import { discountPercent, formatPrice } from '../lib/format.js'
+import { discountPercent, formatPrice, stockStatus } from '../lib/format.js'
 
 const BASE = import.meta.env.BASE_URL
 
@@ -10,13 +10,15 @@ export function artUrl(art) {
 
 export function productAlt(product) {
   const category = CATEGORY_BY_ID[product.category]
-  const specs = product.specs
-    .slice(0, 3)
-    .map((spec) => `${spec.label.toLowerCase()} ${spec.value}`)
-    .join(', ')
-  return `Изображение товара «${product.name}» бренда ${product.brand}, модель ${product.model}, категория «${
-    category ? category.name : 'автозапчасти'
-  }», артикул ${product.sku}, ${specs}, цена ${formatPrice(product.price)} на светлом фоне с золотой рамкой`
+  const specs = product.specs.map((spec) => `${spec.label}: ${spec.value}`).join('; ')
+  const status = stockStatus(product.stock)
+  return (
+    `Подробное изображение автозапчасти «${product.name}» бренда ${product.brand}, модель ${product.model}, ` +
+    `артикул ${product.sku}, категория «${category ? category.name : 'автозапчасти'}», страна производства ${product.country}. ` +
+    `Характеристики детали: ${specs}. Совместимость: ${product.compat}. ` +
+    `Гарантия: ${product.warranty}, цена ${formatPrice(product.price)}, наличие: ${status.label} (${status.note}). ` +
+    `Иллюстрация выполнена на тёмном фоне с золотой рамкой и схематичным рисунком самой детали.`
+  )
 }
 
 export function Art({ product, className = '', loading = 'lazy', sizes }) {

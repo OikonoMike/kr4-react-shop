@@ -34,8 +34,10 @@ export const IconHeart = (props) => (
 
 export const IconCompare = (props) => (
   <svg {...base} {...props}>
-    <path d="M4 7h7M4 17h7M17 4v16" />
-    <path d="m14 10 3-3 3 3M14 14l3 3 3-3" />
+    <path d="M4 9h13" />
+    <path d="m14 6 3 3-3 3" />
+    <path d="M20 15H7" />
+    <path d="m10 12-3 3 3 3" />
   </svg>
 )
 
