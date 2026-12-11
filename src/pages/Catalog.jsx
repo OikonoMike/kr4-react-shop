@@ -29,6 +29,7 @@ export default function Catalog() {
   const [sort, setSort] = useState(params.get('sort') || 'popular')
   const [query, setQuery] = useState(queryParam)
   const [page, setPage] = useState(1)
+  const [filtersOpen, setFiltersOpen] = useState(false)
 
   useEffect(() => {
     setCategory(params.get('category') || 'all')
@@ -133,7 +134,23 @@ export default function Catalog() {
         </header>
 
         <div className="catalog-layout">
-          <aside className="filters" aria-labelledby="filters-title">
+          <button
+            type="button"
+            className="filters-toggle"
+            aria-expanded={filtersOpen}
+            aria-controls="catalog-filters"
+            onClick={() => setFiltersOpen((value) => !value)}
+          >
+            Фильтры
+            <span className="filters-toggle__arrow" aria-hidden="true">
+              ▼
+            </span>
+          </button>
+          <aside
+            className={'filters' + (filtersOpen ? ' is-open' : '')}
+            id="catalog-filters"
+            aria-labelledby="filters-title"
+          >
             <div className="filters__head">
               <h2 id="filters-title">Фильтры</h2>
               <button type="button" className="link-button" onClick={reset}>
@@ -265,6 +282,7 @@ export default function Catalog() {
               </div>
             ) : (
               <>
+                <h2 className="visually-hidden">Найденные товары</h2>
                 <div className="product-grid product-grid--catalog">
                   {visible.map((product) => (
                     <ProductCard key={product.id} product={product} />

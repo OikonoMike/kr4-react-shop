@@ -364,6 +364,7 @@ export default function Header() {
             <IconClose />
           </button>
         </div>
+        <p className="mobile-menu__subtitle">Поиск</p>
         <form className="header-search header-search--mobile" role="search" onSubmit={submitSearch}>
           <IconSearch width="18" height="18" />
           <label className="visually-hidden" htmlFor="mobile-search-input">

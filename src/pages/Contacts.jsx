@@ -60,7 +60,7 @@ export default function Contacts() {
               Заказы хранятся семь дней. Забрать может другой человек — достаточно назвать номер заказа.
             </p>
             <Link to="/pickup" className="btn btn--primary btn--sm">
-              Показать на схеме
+              Показать на карте
             </Link>
           </section>
         </div>

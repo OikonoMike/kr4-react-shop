@@ -5268,3 +5268,59 @@ input[type='search']::-webkit-search-cancel-button {
     display: flex;
   }
 }
+
+@media (max-width: 900px) {
+  .main-nav {
+    display: none;
+  }
+
+  .header-actions .icon-btn--burger {
+    display: inline-flex !important;
+  }
+}
+
+.filters-toggle {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .filters-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 16px;
+    border-radius: 12px;
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .filters-toggle__arrow {
+    font-size: 12px;
+    color: var(--gold);
+    transition: transform 0.2s;
+  }
+
+  .filters-toggle[aria-expanded='true'] .filters-toggle__arrow {
+    transform: rotate(180deg);
+  }
+
+  .filters {
+    display: none;
+  }
+
+  .filters.is-open {
+    display: grid;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-header {
+    backdrop-filter: none;
+    background: var(--bg);
+  }
+}

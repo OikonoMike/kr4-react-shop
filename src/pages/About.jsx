@@ -66,7 +66,7 @@ export default function About() {
               </p>
             </address>
             <Link to="/pickup" className="btn btn--primary btn--sm">
-              Пункт выдачи на схеме
+              Пункт выдачи на карте
             </Link>
           </section>
         </div>

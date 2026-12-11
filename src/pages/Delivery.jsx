@@ -70,7 +70,7 @@ export default function Delivery() {
               подтверждения.
             </p>
             <Link className="btn btn--primary btn--sm" to="/pickup">
-              Пункт выдачи на схеме
+              Пункт выдачи на карте
             </Link>
           </div>
         </section>
