@@ -19,7 +19,7 @@ import { artUrl } from './ui.jsx'
 const MAIN_LINKS = [
   { to: '/catalog', label: 'Каталог' },
   { to: '/catalog?promo=1', label: 'Акции' },
-  { to: '/pickup', label: 'Пункты выдачи' },
+  { to: '/pickup', label: 'Пункт выдачи' },
   { to: '/about', label: 'О магазине' },
 ]
 
@@ -69,7 +69,7 @@ export default function Header({ onSearchOpen }) {
               <span aria-hidden="true">●</span> {BRAND.city}
             </span>
             <Link className="topbar__link" to="/pickup">
-              {BRAND.city}: 8 пунктов выдачи
+              {BRAND.city}: пункт выдачи на Вернадского
             </Link>
             <span className="topbar__item topbar__item--muted">Бесплатная доставка от 5 000 ₽</span>
           </div>

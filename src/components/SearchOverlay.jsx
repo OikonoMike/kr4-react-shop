@@ -8,7 +8,7 @@ import { Art } from './ui.jsx'
 const PAGES = [
   { label: 'Корзина', to: '/cart', hint: 'Оформление заказа' },
   { label: 'Сравнение товаров', to: '/compare', hint: 'Таблица характеристик' },
-  { label: 'Пункты выдачи', to: '/pickup', hint: '8 адресов в Москве' },
+  { label: 'Пункт выдачи', to: '/pickup', hint: 'Москва, проспект Вернадского, 78' },
   { label: 'Личный кабинет', to: '/account', hint: 'Заказы и избранное' },
   { label: 'О магазине', to: '/about', hint: 'Контакты и доставка' },
 ]

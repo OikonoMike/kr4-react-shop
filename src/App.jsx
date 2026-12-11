@@ -4,7 +4,6 @@ import { StoreProvider } from './context/StoreContext.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import SearchOverlay from './components/SearchOverlay.jsx'
-import Toasts from './components/Toasts.jsx'
 import ChatWidget from './components/ChatWidget.jsx'
 import { ToTop } from './components/effects.jsx'
 import Home from './pages/Home.jsx'
@@ -71,7 +70,6 @@ export default function App() {
         </main>
         <Footer />
         <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
-        <Toasts />
         <ChatWidget />
         <ToTop />
       </BrowserRouter>

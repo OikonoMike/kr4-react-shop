@@ -14,19 +14,15 @@ const TABS = [
 export default function Account() {
   const [params, setParams] = useSearchParams()
   const tab = TABS.some((item) => item.id === params.get('tab')) ? params.get('tab') : 'profile'
-  const { orders, favorites, compare, cartCount, notify } = useStore()
+  const { orders, favorites, compare, cartCount } = useStore()
 
   const favoriteProducts = favorites.map((id) => PRODUCT_BY_ID[id]).filter(Boolean)
 
   const resetData = () => {
-    try {
-      ;['gm:cart', 'gm:favorites', 'gm:compare', 'gm:orders', 'gm:reviews', 'gm:promo'].forEach((key) =>
-        localStorage.removeItem(key),
-      )
-      notify('Локальные данные очищены — обновите страницу', 'info')
-    } catch (error) {
-      notify('Не удалось очистить данные', 'warning')
-    }
+    ;['gm:cart', 'gm:favorites', 'gm:compare', 'gm:orders', 'gm:reviews', 'gm:promo'].forEach((key) =>
+      localStorage.removeItem(key),
+    )
+    window.location.reload()
   }
 
   return (
@@ -35,7 +31,7 @@ export default function Account() {
         <Breadcrumbs items={[{ label: 'Личный кабинет' }]} />
         <header className="page__head">
           <div>
-            <p className="kicker">Демо-профиль</p>
+            <p className="kicker">Постоянный покупатель</p>
             <h1>Личный кабинет</h1>
           </div>
         </header>
@@ -89,7 +85,7 @@ export default function Account() {
               </ul>
             </nav>
             <button type="button" className="btn btn--ghost btn--sm btn--block" onClick={resetData}>
-              Очистить локальные данные
+              Сбросить демо-данные
             </button>
           </aside>
 
@@ -97,10 +93,6 @@ export default function Account() {
             {tab === 'profile' ? (
               <section className="panel" aria-labelledby="profile-title">
                 <h2 id="profile-title">Профиль</h2>
-                <p className="muted">
-                  Данные хранятся только в этом браузере: сервера у учебного проекта нет. Корзина, избранное,
-                  сравнение и отзывы восстанавливаются после перезагрузки страницы.
-                </p>
                 <dl className="profile-grid">
                   <div>
                     <dt>Имя</dt>
@@ -191,7 +183,7 @@ export default function Account() {
               <section aria-labelledby="favorites-title">
                 <div className="panel panel--flat">
                   <h2 id="favorites-title">Избранное</h2>
-                  <p className="muted">Сердечко на карточке сохраняет товар здесь. Данные живут в localStorage.</p>
+                  <p className="muted">Сердечко на карточке сохраняет товар здесь.</p>
                 </div>
                 {favoriteProducts.length === 0 ? (
                   <div className="empty empty--inline">
@@ -212,13 +204,7 @@ export default function Account() {
           </div>
         </div>
 
-        <section className="account-hint">
-          <h2>Данные в кабинете</h2>
-          <p>
-            Заказы, избранное и отзывы сохраняются в <code>localStorage</code> под ключами <code>gm:orders</code>,{' '}
-            <code>gm:favorites</code> и <code>gm:reviews</code>. Очистка данных возвращает демо-состояние.
-          </p>
-        </section>
+
       </div>
     </div>
   )

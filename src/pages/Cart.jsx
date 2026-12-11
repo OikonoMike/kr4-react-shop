@@ -7,7 +7,7 @@ import { IconCart, IconClose } from '../components/icons.jsx'
 import { deliveryCost, formatPrice } from '../lib/format.js'
 
 export default function Cart() {
-  const { cart, setQty, removeFromCart, clearCart, notify } = useStore()
+  const { cart, setQty, removeFromCart, clearCart } = useStore()
   const [promo, setPromo] = useState(() => {
     try {
       return localStorage.getItem('gm:promo') || ''
@@ -17,6 +17,7 @@ export default function Cart() {
   })
   const [promoInput, setPromoInput] = useState(promo)
   const [promoError, setPromoError] = useState('')
+  const [promoApplied, setPromoApplied] = useState(false)
 
   const lines = cart
     .map((line) => ({ ...line, product: PRODUCT_BY_ID[line.id] }))
@@ -60,13 +61,14 @@ export default function Cart() {
     }
     setPromoError('')
     setPromo(code)
-    notify(`Промокод ${code} применён: −${found.percent}%`)
+    setPromoApplied(true)
   }
 
   const removePromo = () => {
     setPromo('')
     setPromoInput('')
     setPromoError('')
+    setPromoApplied(false)
   }
 
   if (lines.length === 0) {
@@ -228,6 +230,10 @@ export default function Cart() {
               {promoError ? (
                 <p className="form-error" id="promo-error" role="alert">
                   {promoError}
+                </p>
+              ) : promoApplied && PROMO_CODES[promo] ? (
+                <p className="field__success" role="status">
+                  Промокод применён: −{PROMO_CODES[promo].percent}%
                 </p>
               ) : (
                 <p className="field__hint">Попробуйте GARAGE10 — 10% на первый заказ от 3 000 ₽.</p>

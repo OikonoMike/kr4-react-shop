@@ -29,7 +29,7 @@ function formatPhone(raw) {
 }
 
 export default function Checkout() {
-  const { cart, cartTotal, clearCart, placeOrder, notify } = useStore()
+  const { cart, cartTotal, clearCart, placeOrder } = useStore()
   const [form, setForm] = useState({
     name: '',
     phone: '',
@@ -84,7 +84,6 @@ export default function Checkout() {
     if (Object.keys(found).length > 0) {
       const first = formRef.current?.querySelector('[aria-invalid="true"]')
       first?.focus()
-      notify('Проверьте выделенные поля формы', 'warning')
       return
     }
     const created = placeOrder({
@@ -103,7 +102,6 @@ export default function Checkout() {
     })
     setOrder(created)
     clearCart()
-    notify(`Заказ ${created.id} оформлен`)
   }
 
   if (order) {
@@ -184,6 +182,11 @@ export default function Checkout() {
 
         <div className="checkout-layout">
           <form className="checkout-form" onSubmit={submit} noValidate ref={formRef}>
+            {Object.keys(errors).length > 0 ? (
+              <p className="form-error form-error--summary" role="alert">
+                Проверьте выделенные поля: данные не сохранятся, пока форма не заполнена корректно.
+              </p>
+            ) : null}
             <fieldset className="checkout-form__group">
               <legend>Получатель</legend>
               <div className="field">

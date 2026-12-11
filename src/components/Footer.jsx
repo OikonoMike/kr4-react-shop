@@ -1,20 +1,8 @@
 import { Link } from 'react-router-dom'
 import { BRAND, CATEGORIES } from '../data/catalog.js'
-import { useStore } from '../context/StoreContext.jsx'
 import { IconPhone } from './icons.jsx'
 
 export default function Footer() {
-  const { notify } = useStore()
-
-  const copy = async (value, label) => {
-    try {
-      await navigator.clipboard.writeText(value)
-      notify(`${label} скопирован${label === 'Телефон' ? '' : 'ы'}: ${value}`, 'info')
-    } catch (error) {
-      notify(`${label}: ${value}`, 'info')
-    }
-  }
-
   return (
     <footer className="site-footer">
       <div className="shell">
@@ -34,7 +22,7 @@ export default function Footer() {
             <h2 id="footer-buyers">Покупателям</h2>
             <ul>
               <li>
-                <Link to="/pickup">Пункты выдачи</Link>
+                <Link to="/pickup">Пункт выдачи</Link>
               </li>
               <li>
                 <Link to="/catalog?promo=1">Акции и скидки</Link>
@@ -77,25 +65,21 @@ export default function Footer() {
                 <span>{BRAND.address}</span>
               </p>
               <p className="footer-contact">
+                <span className="footer-contact__label">Телефон</span>
+                <a className="footer-contact__link" href={BRAND.phoneHref}>
+                  <IconPhone width="16" height="16" />
+                  {BRAND.phone}
+                </a>
+              </p>
+              <p className="footer-contact">
                 <span className="footer-contact__label">Режим работы</span>
                 <span>{BRAND.hours}</span>
               </p>
               <p className="footer-contact">
-                <span className="footer-contact__label">Телефон</span>
-                <button type="button" className="footer-contact__button" onClick={() => copy(BRAND.phone, 'Телефон')}>
-                  <IconPhone width="16" height="16" />
-                  {BRAND.phone}
-                </button>
-              </p>
-              <p className="footer-contact">
                 <span className="footer-contact__label">Почта</span>
-                <button
-                  type="button"
-                  className="footer-contact__button"
-                  onClick={() => copy(BRAND.email, 'Адрес почты')}
-                >
+                <a className="footer-contact__link" href={`mailto:${BRAND.email}`}>
                   {BRAND.email}
-                </button>
+                </a>
               </p>
             </address>
             <div className="footer-socials">
@@ -104,7 +88,7 @@ export default function Footer() {
                 href="https://t.me/garage_market"
                 target="_blank"
                 rel="noreferrer noopener"
-                aria-label="Гараж-Маркет в Telegram"
+                aria-label="Гараж-Маркет в Telegram (откроется в новой вкладке)"
               >
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
                   <path
@@ -118,7 +102,7 @@ export default function Footer() {
                 href="https://vk.com/garage_market"
                 target="_blank"
                 rel="noreferrer noopener"
-                aria-label="Гараж-Маркет во ВКонтакте"
+                aria-label="Гараж-Маркет во ВКонтакте (откроется в новой вкладке)"
               >
                 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
                   <path

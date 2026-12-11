@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { PRODUCT_BY_ID } from '../data/catalog.js'
 
 const StoreContext = createContext(null)
@@ -38,8 +38,6 @@ export function StoreProvider({ children }) {
   const [orders, setOrders] = usePersistentState('gm:orders', [])
   const [userReviews, setUserReviews] = usePersistentState('gm:reviews', [])
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark')
-  const [toasts, setToasts] = useState([])
-  const counter = useRef(0)
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
@@ -51,19 +49,6 @@ export function StoreProvider({ children }) {
     const meta = document.querySelector('meta[name="theme-color"]')
     if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0b0c' : '#f7f4ee')
   }, [theme])
-
-  const notify = useCallback((message, tone = 'success') => {
-    counter.current += 1
-    const id = counter.current
-    setToasts((prev) => [...prev, { id, message, tone }])
-    window.setTimeout(() => {
-      setToasts((prev) => prev.filter((toast) => toast.id !== id))
-    }, 3600)
-  }, [])
-
-  const dismissToast = useCallback((id) => {
-    setToasts((prev) => prev.filter((toast) => toast.id !== id))
-  }, [])
 
   const addToCart = useCallback(
     (id, qty = 1) => {
@@ -77,9 +62,8 @@ export function StoreProvider({ children }) {
         }
         return [...prev, { id, qty: Math.min(qty, product.stock) }]
       })
-      notify(`«${product.name}» в корзине`)
     },
-    [notify, setCart],
+    [setCart],
   )
 
   const setQty = useCallback(
@@ -102,30 +86,24 @@ export function StoreProvider({ children }) {
 
   const toggleFavorite = useCallback(
     (id) => {
-      const product = PRODUCT_BY_ID[id]
       const exists = favorites.includes(id)
       setFavorites(exists ? favorites.filter((item) => item !== id) : [...favorites, id])
-      notify(exists ? 'Убрали из избранного' : `«${product.name}» в избранном`, exists ? 'info' : 'success')
     },
-    [favorites, notify, setFavorites],
+    [favorites, setFavorites],
   )
 
   const toggleCompare = useCallback(
     (id) => {
-      const product = PRODUCT_BY_ID[id]
       if (compare.includes(id)) {
         setCompare(compare.filter((item) => item !== id))
-        notify('Убрали из сравнения', 'info')
         return
       }
       if (compare.length >= MAX_COMPARE) {
-        notify(`Сравнивать можно не больше ${MAX_COMPARE} товаров`, 'warning')
         return
       }
       setCompare([...compare, id])
-      notify(`«${product.name}» в сравнении`)
     },
-    [compare, notify, setCompare],
+    [compare, setCompare],
   )
 
   const clearCompare = useCallback(() => setCompare([]), [setCompare])
@@ -143,9 +121,8 @@ export function StoreProvider({ children }) {
         isUser: true,
       }
       setUserReviews((prev) => [entry, ...prev])
-      notify('Спасибо! Отзыв опубликован')
     },
-    [notify, setUserReviews],
+    [setUserReviews],
   )
 
   const placeOrder = useCallback(
@@ -195,9 +172,6 @@ export function StoreProvider({ children }) {
       addReview,
       theme,
       toggleTheme,
-      toasts,
-      notify,
-      dismissToast,
     }),
     [
       cart,
@@ -218,9 +192,6 @@ export function StoreProvider({ children }) {
       addReview,
       theme,
       toggleTheme,
-      toasts,
-      notify,
-      dismissToast,
     ],
   )
 

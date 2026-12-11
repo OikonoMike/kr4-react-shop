@@ -19,7 +19,7 @@ const FEATURES = [
   {
     icon: IconTruck,
     title: 'Доставка от 1 дня',
-    text: 'Со склада в Москве в восемь пунктов выдачи. От 5 000 ₽ — бесплатно.',
+    text: 'Со склада в Москве в пункт выдачи на проспекте Вернадского. От 5 000 ₽ — бесплатно.',
   },
   {
     icon: IconWrench,
@@ -67,7 +67,7 @@ export default function Home() {
               Запчасти, которые <span>держат дорогу</span>
             </h1>
             <p className="hero__lead">
-              Восемнадцать тысяч артикулов от проверенных брендов: тормоза, фильтры, масла, электрика и подвеска. Подбор
+              Запчасти проверенных брендов: тормоза, фильтры, масла, электрика и подвеска. Подбор
               по VIN, доставка в пункт выдачи и гарантия до 36 месяцев.
             </p>
 
@@ -101,15 +101,15 @@ export default function Home() {
 
             <dl className="hero__stats">
               <div>
-                <dt>Артикулов в каталоге</dt>
+                <dt>Товаров в каталоге</dt>
                 <dd>
-                  <CountUp value={18000} />+
+                  <CountUp value={18} />
                 </dd>
               </div>
               <div>
-                <dt>Пунктов выдачи</dt>
+                <dt>Пункт выдачи</dt>
                 <dd>
-                  <CountUp value={8} />
+                  1
                 </dd>
               </div>
               <div>
@@ -138,8 +138,8 @@ export default function Home() {
                 <IconCheck width="18" height="18" />
               </span>
               <span>
-                <strong>+18 000</strong>
-                <small>артикулов в наличии</small>
+                <strong>18 товаров</strong>
+                <small>в наличии</small>
               </span>
             </div>
             <div className="hero__badge hero__badge--two">
@@ -147,8 +147,8 @@ export default function Home() {
                 <IconPin width="18" height="18" />
               </span>
               <span>
-                <strong>8 ПВЗ</strong>
-                <small>по Москве</small>
+                <strong>ПВЗ</strong>
+                <small>пр. Вернадского, 78</small>
               </span>
             </div>
           </div>
@@ -163,7 +163,7 @@ export default function Home() {
               <h2 id="categories-title">Что ищем сегодня</h2>
             </div>
             <Link to="/catalog" className="link-arrow">
-              Все 18 000 артикулов
+              Смотреть все товары
             </Link>
           </header>
           <ul className="category-grid">
@@ -259,7 +259,7 @@ export default function Home() {
               <p className="kicker">Выдача</p>
               <h2 id="pickup-title">Заберите в пункте у дома</h2>
               <p>
-                Восемь пунктов выдачи в Москве: примерка детали на месте, оплата картой, выдача 24/7 в четырёх точках.
+                Пункт выдачи на проспекте Вернадского: примерка детали на месте, оплата картой, полка самовывоза.
                 Проверьте наличие свободных ячеек перед оформлением.
               </p>
               <ul className="check-list">
@@ -292,7 +292,7 @@ export default function Home() {
               ))}
               <li className="pickup-mini__more">
                 <Link className="link-arrow" to="/pickup">
-                  Ещё 5 пунктов
+                  Адрес и часы
                 </Link>
               </li>
             </ul>
@@ -343,19 +343,10 @@ export default function Home() {
                 Открыть каталог
               </Link>
               <Link to="/pickup" className="btn btn--ghost">
-                Пункты выдачи
+                Пункт выдачи
               </Link>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="section section--tight">
-        <div className="shell">
-          <p className="price-note">
-            Цены и наличие обновляются вручную в учебном проекте: {formatPrice(8490)} за тормозной диск Brembo указана на
-            11 декабря 2026 года. Доставка бесплатна от 5 000 ₽.
-          </p>
         </div>
       </section>
     </>

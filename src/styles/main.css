@@ -1812,7 +1812,7 @@ kbd {
   gap: 18px;
   flex-wrap: wrap;
   margin-top: 40px;
-  padding-block: 20px;
+  padding-block: 20px 76px;
   border-top: 1px solid var(--line);
   font-size: 13px;
   color: var(--muted);
@@ -4462,4 +4462,48 @@ code {
 }
 input[type='search']::-webkit-search-cancel-button {
   -webkit-appearance: none;
+}
+.footer-contact__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.footer-contact__link:hover {
+  color: var(--gold);
+}
+
+.field__success {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--green);
+}
+
+.product__share {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.form-error--summary {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: var(--red-soft);
+  border: 1px solid var(--red);
+}
+
+.pickup-card--single {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 26px;
+}
+
+.pickup-card__text {
+  font-size: 14px;
+  color: var(--muted);
 }

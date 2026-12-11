@@ -117,7 +117,7 @@ export default function Catalog() {
         <Breadcrumbs items={[{ label: 'Каталог' }]} />
         <header className="page__head">
           <div>
-            <p className="kicker">18 000 артикулов · 18 в демо-каталоге</p>
+            <p className="kicker">Автозапчасти · Москва</p>
             <h1>{category === 'all' ? 'Каталог автозапчастей' : CATEGORY_BY_ID[category]?.name}</h1>
             <p className="page__lead">
               {category === 'all'

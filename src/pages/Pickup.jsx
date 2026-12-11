@@ -1,63 +1,33 @@
-import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { PICKUP_POINTS } from '../data/catalog.js'
 import { Breadcrumbs } from '../components/ui.jsx'
 import { IconCheck, IconPin } from '../components/icons.jsx'
 
-const DISTRICTS = ['Все', ...new Set(PICKUP_POINTS.map((point) => point.district))]
-
-const MARKERS = {
-  'pvz-1': { left: '58%', top: '62%' },
-  'pvz-2': { left: '66%', top: '72%' },
-  'pvz-3': { left: '38%', top: '66%' },
-  'pvz-4': { left: '26%', top: '58%' },
-  'pvz-5': { left: '48%', top: '26%' },
-  'pvz-6': { left: '56%', top: '44%' },
-  'pvz-7': { left: '54%', top: '18%' },
-  'pvz-8': { left: '70%', top: '60%' },
-}
-
 export default function Pickup() {
-  const [district, setDistrict] = useState('Все')
-  const [active, setActive] = useState(PICKUP_POINTS[0].id)
-
-  const list = useMemo(
-    () => (district === 'Все' ? PICKUP_POINTS : PICKUP_POINTS.filter((point) => point.district === district)),
-    [district],
-  )
+  const point = PICKUP_POINTS[0]
 
   return (
     <div className="page">
       <div className="shell">
-        <Breadcrumbs items={[{ label: 'Пункты выдачи' }]} />
+        <Breadcrumbs items={[{ label: 'Пункт выдачи' }]} />
         <header className="page__head">
           <div>
-            <p className="kicker">8 адресов · Москва</p>
-            <h1>Пункты выдачи заказов</h1>
+            <p className="kicker">Москва · проспект Вернадского</p>
+            <h1>Пункт выдачи заказов</h1>
             <p className="page__lead">
-              Примерьте деталь, проверьте комплектность и оплатите картой на месте. Хранение — 7 дней, в четырёх пунктах
-              выдача работает круглосуточно.
+              Примерьте деталь, проверьте комплектность и оплатите картой на месте. Хранение заказа — 7 дней, выдача
+              работает до 22:00.
             </p>
           </div>
         </header>
 
-        <div className="chips-filter" role="group" aria-label="Фильтр пунктов по округу">
-          {DISTRICTS.map((item) => (
-            <button
-              key={item}
-              type="button"
-              className={`chip${district === item ? ' is-active' : ''}`}
-              aria-pressed={district === item}
-              onClick={() => setDistrict(item)}
-            >
-              {item}
-            </button>
-          ))}
-        </div>
-
         <div className="pickup-layout">
           <div className="pickup-map-wrap">
-            <div className="pickup-map" role="img" aria-label="Схема расположения восьми пунктов выдачи Гараж-Маркета в Москве: центр, юг, юго-запад, запад, север">
+            <div
+              className="pickup-map"
+              role="img"
+              aria-label="Схема расположения пункта выдачи Гараж-Маркета: Москва, проспект Вернадского, 78, рядом с метро Юго-Западная"
+            >
               <div className="pickup-map__grid" aria-hidden="true" />
               <svg className="pickup-map__roads" viewBox="0 0 600 480" aria-hidden="true" preserveAspectRatio="none">
                 <circle cx="300" cy="240" r="96" fill="none" stroke="#e3b354" strokeOpacity="0.45" strokeWidth="6" />
@@ -67,71 +37,50 @@ export default function Pickup() {
                 <path d="M60 0 Q140 180 120 480" stroke="#5b636d" strokeWidth="8" opacity="0.35" />
                 <path d="M460 0 Q520 200 560 480" stroke="#5b636d" strokeWidth="8" opacity="0.35" />
               </svg>
-              {PICKUP_POINTS.map((point, index) => (
-                <button
-                  key={point.id}
-                  type="button"
-                  className={`map-pin${active === point.id ? ' is-active' : ''}`}
-                  style={MARKERS[point.id]}
-                  onClick={() => setActive(point.id)}
-                  aria-label={`${point.name}, ${point.metro}, ${point.hours}`}
-                  aria-pressed={active === point.id}
-                >
-                  {index + 1}
-                </button>
-              ))}
-              <span className="pickup-map__legend">Схема условная · центр Москвы в кольце</span>
+              <span className="map-pin is-active" style={{ left: '44%', top: '46%' }} aria-hidden="true">
+                <IconPin width="16" height="16" />
+              </span>
+              <span className="pickup-map__legend">Схема условная · проспект Вернадского, 78</span>
             </div>
-            <p className="pickup-map__hint">
-              Нажмите на точку, чтобы подсветить карточку пункта в списке справа.
-            </p>
+            <p className="pickup-map__hint">Пункт выдачи — в пяти минутах пешком от метро «Юго-Западная».</p>
           </div>
 
-          <ul className="pickup-list">
-            {list.map((point) => {
-              const index = PICKUP_POINTS.findIndex((item) => item.id === point.id) + 1
-              return (
-                <li
-                  key={point.id}
-                  className={`pickup-card${active === point.id ? ' is-active' : ''}`}
-                  onMouseEnter={() => setActive(point.id)}
-                >
-                  <div className="pickup-card__head">
-                    <span className="pickup-card__num" aria-hidden="true">
-                      {index}
-                    </span>
-                    <div>
-                      <h2>{point.name}</h2>
-                      <p className="pickup-card__address">
-                        <IconPin width="16" height="16" /> {point.address}
-                      </p>
-                    </div>
-                    <span className="pickup-card__rating" aria-label={`Рейтинг ${point.rating} из 5`}>
-                      ★ {point.rating}
-                    </span>
-                  </div>
-                  <p className="pickup-card__meta">
-                    м. {point.metro} · {point.distance} · {point.hours}
-                  </p>
-                  <div className="chip-row">
-                    {point.features.map((feature) => (
-                      <span key={feature} className="chip chip--static chip--sm">
-                        <IconCheck width="14" height="14" /> {feature}
-                      </span>
-                    ))}
-                  </div>
-                  <div className="pickup-card__foot">
-                    <span className={`pickup-card__capacity${point.capacity.includes('3') || point.capacity.includes('4') ? ' is-low' : ''}`}>
-                      {point.capacity}
-                    </span>
-                    <Link to="/checkout" className="btn btn--gold btn--sm">
-                      Забрать здесь
-                    </Link>
-                  </div>
-                </li>
-              )
-            })}
-          </ul>
+          <article className="pickup-card pickup-card--single">
+            <div className="pickup-card__head">
+              <span className="pickup-card__num" aria-hidden="true">
+                1
+              </span>
+              <div>
+                <h2>{point.name}</h2>
+                <p className="pickup-card__address">
+                  <IconPin width="16" height="16" /> {point.address}
+                </p>
+              </div>
+              <span className="pickup-card__rating" aria-label={`Рейтинг ${point.rating} из 5`}>
+                ★ {point.rating}
+              </span>
+            </div>
+            <p className="pickup-card__meta">
+              м. {point.metro} · {point.distance} · {point.hours}
+            </p>
+            <div className="chip-row">
+              {point.features.map((feature) => (
+                <span key={feature} className="chip chip--static chip--sm">
+                  <IconCheck width="14" height="14" /> {feature}
+                </span>
+              ))}
+            </div>
+            <p className="pickup-card__text">
+              Приём заказов из Москвы и регионов, примерочная зона, оплата картой и наличными. Возврат оформляется здесь
+              же — деньги приходят на карту в течение трёх рабочих дней.
+            </p>
+            <div className="pickup-card__foot">
+              <span className="pickup-card__capacity">{point.capacity}</span>
+              <Link to="/checkout" className="btn btn--gold">
+                Забрать здесь
+              </Link>
+            </div>
+          </article>
         </div>
 
         <section className="pickup-faq" aria-labelledby="pickup-faq-title">
@@ -142,7 +91,7 @@ export default function Pickup() {
           </details>
           <details>
             <summary>Можно ли проверить деталь до оплаты?</summary>
-            <p>Да. В пунктах с отметкой «Примерка» можно вскрыть упаковку и сверить артикул с заказом.</p>
+            <p>Да. В пункте есть примерочная зона: можно вскрыть упаковку и сверить артикул с заказом.</p>
           </details>
           <details>
             <summary>Что нужно взять с собой?</summary>

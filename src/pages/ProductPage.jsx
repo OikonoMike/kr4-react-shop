@@ -19,10 +19,11 @@ export default function ProductPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const product = PRODUCTS.find((item) => String(item.id) === id)
-  const { addToCart, toggleFavorite, favorites, toggleCompare, compare, userReviews, notify } = useStore()
+  const { addToCart, toggleFavorite, favorites, toggleCompare, compare, userReviews } = useStore()
   const [qty, setQty] = useState(1)
   const [tab, setTab] = useState('specs')
   const [wizardOpen, setWizardOpen] = useState(false)
+  const [shareNotice, setShareNotice] = useState('')
 
   const reviews = useMemo(
     () => (product ? [...userReviews, ...REVIEWS].filter((review) => review.productId === product.id) : []),
@@ -57,9 +58,9 @@ export default function ProductPage() {
   const share = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href)
-      notify('Ссылка на товар скопирована', 'info')
+      setShareNotice('Ссылка скопирована')
     } catch (error) {
-      notify('Скопируйте ссылку из адресной строки', 'info')
+      setShareNotice('Скопируйте адрес из строки браузера')
     }
   }
 
@@ -81,9 +82,16 @@ export default function ProductPage() {
               <span className="product__thumb">Артикул {product.sku}</span>
               <span className="product__thumb">Гарантия {product.warranty}</span>
             </div>
-            <button type="button" className="link-arrow" onClick={share}>
-              Скопировать ссылку на товар
-            </button>
+            <div className="product__share">
+              <button type="button" className="link-arrow" onClick={share}>
+                Скопировать ссылку на товар
+              </button>
+              {shareNotice ? (
+                <span className="field__success" role="status">
+                  {shareNotice}
+                </span>
+              ) : null}
+            </div>
           </div>
 
           <div className="product__info">
