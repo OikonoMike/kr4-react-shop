@@ -79,11 +79,7 @@ export default function Account() {
       setSession(next)
       setForm({ name: '', email: '', phone: '', password: '', confirm: '', consent: false })
     } catch (requestError) {
-      setError(
-        requestError.name === 'AbortError'
-          ? 'Сервис временно недоступен. Попробуйте позже.'
-          : requestError.message,
-      )
+      setError(requestError.message)
     } finally {
       setBusy(false)
     }
@@ -123,11 +119,7 @@ export default function Account() {
       setSession(next)
       setEditing(false)
     } catch (requestError) {
-      setEditError(
-        requestError.name === 'AbortError'
-          ? 'Сервис временно недоступен. Попробуйте позже.'
-          : requestError.message,
-      )
+      setEditError(requestError.message)
     } finally {
       setEditBusy(false)
     }

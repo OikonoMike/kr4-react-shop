@@ -19,6 +19,11 @@ async function request(path, { method = 'GET', body, token, timeout = 3000 } = {
       throw new Error(data?.error || `Ошибка сервера: ${response.status}`)
     }
     return data
+  } catch (error) {
+    if (error.name === 'AbortError') {
+      throw new Error('Сервер не отвечает. Попробуйте через минуту.')
+    }
+    throw new Error('Не удалось связаться с сервисом входа. Проверьте подключение и повторите попытку.')
   } finally {
     window.clearTimeout(timer)
   }
