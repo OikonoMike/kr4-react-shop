@@ -5352,3 +5352,17 @@ input[type='search']::-webkit-search-cancel-button {
   }
 }
 
+
+/* Карта на странице контактов */
+
+.contacts-map {
+  margin-top: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--panel-2);
+}
+
+.contacts-map .pickup-map--live {
+  border-radius: 0;
+}
