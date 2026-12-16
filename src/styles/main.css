@@ -5355,8 +5355,12 @@ input[type='search']::-webkit-search-cancel-button {
 
 /* Карта на странице контактов */
 
-.contacts-map {
+.contacts-map-panel {
   margin-top: 18px;
+}
+
+.contacts-map {
+  margin-top: 14px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
   overflow: hidden;
