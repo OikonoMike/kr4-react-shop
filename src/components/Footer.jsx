@@ -92,7 +92,7 @@ export default function Footer() {
 
         <div className="footer-bottom">
           <p className="footer-bottom__copyright">
-            © 2026 {BRAND.name}. Все права защищены. Учебный проект.
+            © 2026 {BRAND.name}. Все права защищены.
           </p>
         </div>
       </div>
