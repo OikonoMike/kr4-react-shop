@@ -2,9 +2,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BRAND } from '../data/catalog.js'
 
-const BUYER_LINKS = [
+const SECTION_LINKS = [
+  { to: '/', label: 'Главная' },
   { to: '/catalog', label: 'Каталог' },
-  { to: '/delivery', label: 'Доставка и оплата' },
   { to: '/about', label: 'О нас' },
   { to: '/contacts', label: 'Контакты' },
 ]
@@ -42,10 +42,10 @@ export default function Footer() {
             </p>
           </div>
 
-          <section className="footer-col" aria-labelledby="footer-buyers">
-            <h2 id="footer-buyers">Покупателям</h2>
+          <section className="footer-col" aria-labelledby="footer-sections">
+            <h2 id="footer-sections">Разделы</h2>
             <ul>
-              {BUYER_LINKS.map((link) => (
+              {SECTION_LINKS.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to}>{link.label}</Link>
                 </li>
