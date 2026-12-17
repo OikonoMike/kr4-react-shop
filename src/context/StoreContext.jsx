@@ -39,6 +39,18 @@ export function StoreProvider({ children }) {
   const [userReviews, setUserReviews] = usePersistentState('gm:reviews', [])
   const [theme, setTheme] = useState(() => document.documentElement.dataset.theme || 'dark')
 
+  // Одноразово убираем тестовые отзывы, сохранённые до появления удаления отзывов.
+  useEffect(() => {
+    try {
+      if (!localStorage.getItem('gm:reviews-reset-v1')) {
+        setUserReviews([])
+        localStorage.setItem('gm:reviews-reset-v1', '1')
+      }
+    } catch (error) {
+      /* ignore */
+    }
+  }, [setUserReviews])
+
   useEffect(() => {
     document.documentElement.dataset.theme = theme
     try {
