@@ -331,7 +331,7 @@ export default function Home() {
                     <strong>{review.author}</strong>
                     <Stars value={review.rating} label={`Оценка ${review.rating} из 5`} />
                   </div>
-                  <p className="review-card__text">«{review.text}»</p>
+                  {review.text ? <p className="review-card__text">«{review.text}»</p> : null}
                   <p className="review-card__product">
                     {product ? <Link to={`/product/${product.id}`}>{product.name}</Link> : null}
                   </p>

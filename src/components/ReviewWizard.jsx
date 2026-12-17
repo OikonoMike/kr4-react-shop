@@ -39,8 +39,8 @@ export default function ReviewWizard({ product, onClose }) {
       return
     }
     if (step === 3) {
-      if (text.trim().length < 200) {
-        setError('Расскажите подробнее: минимум 200 символов')
+      if (text.trim().length > 200) {
+        setError('Текст отзыва — не более 200 символов')
         return
       }
       if (author.trim().length < 2) {
@@ -171,17 +171,18 @@ export default function ReviewWizard({ product, onClose }) {
               />
             </div>
             <div className="field">
-              <label htmlFor="review-text">Текст отзыва</label>
+              <label htmlFor="review-text">Текст отзыва (необязательно)</label>
               <textarea
                 id="review-text"
                 rows="5"
                 value={text}
                 onChange={(event) => setText(event.target.value)}
                 placeholder="Как деталь встала, как ведёт себя в работе, что понравилось…"
+                maxLength={200}
                 aria-describedby="review-counter"
               />
               <p id="review-counter" className="field__hint">
-                {text.trim().length} / 200 символов минимум
+                {text.length} / 200 символов
               </p>
             </div>
           </div>

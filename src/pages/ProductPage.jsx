@@ -299,7 +299,7 @@ export default function ProductPage() {
                           <Stars value={review.rating} label={`Оценка ${review.rating} из 5`} />
                           <time dateTime={review.date}>{new Date(review.date).toLocaleDateString('ru-RU')}</time>
                         </div>
-                        <p>{review.text}</p>
+                        {review.text ? <p>{review.text}</p> : null}
                         {review.pros || review.cons ? (
                           <p className="review-item__tags">
                             {review.pros ? (
