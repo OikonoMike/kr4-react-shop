@@ -19,7 +19,7 @@ export default function ProductPage() {
   const { id } = useParams()
   const navigate = useNavigate()
   const product = PRODUCTS.find((item) => String(item.id) === id)
-  const { addToCart, toggleFavorite, favorites, toggleCompare, compare, userReviews } = useStore()
+  const { addToCart, toggleFavorite, favorites, toggleCompare, compare, userReviews, removeReview } = useStore()
   const [qty, setQty] = useState(1)
   const [tab, setTab] = useState('specs')
   const [wizardOpen, setWizardOpen] = useState(false)
@@ -298,6 +298,15 @@ export default function ProductPage() {
                           {review.isUser ? <span className="tag tag--green">ваш отзыв</span> : null}
                           <Stars value={review.rating} label={`Оценка ${review.rating} из 5`} />
                           <time dateTime={review.date}>{new Date(review.date).toLocaleDateString('ru-RU')}</time>
+                          {review.isUser ? (
+                            <button
+                              type="button"
+                              className="btn btn--ghost btn--sm review-item__delete"
+                              onClick={() => removeReview(review.id)}
+                            >
+                              Удалить
+                            </button>
+                          ) : null}
                         </div>
                         {review.text ? <p>{review.text}</p> : null}
                         {review.pros || review.cons ? (

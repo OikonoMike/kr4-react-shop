@@ -125,6 +125,13 @@ export function StoreProvider({ children }) {
     [setUserReviews],
   )
 
+  const removeReview = useCallback(
+    (id) => {
+      setUserReviews((prev) => prev.filter((review) => review.id !== id))
+    },
+    [setUserReviews],
+  )
+
   const placeOrder = useCallback(
     (payload) => {
       const number = `GM-${String(Date.now()).slice(-6)}`
@@ -170,6 +177,7 @@ export function StoreProvider({ children }) {
       placeOrder,
       userReviews,
       addReview,
+      removeReview,
       theme,
       toggleTheme,
     }),
@@ -190,6 +198,7 @@ export function StoreProvider({ children }) {
       placeOrder,
       userReviews,
       addReview,
+      removeReview,
       theme,
       toggleTheme,
     ],
